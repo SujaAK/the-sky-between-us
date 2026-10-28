@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>The Sky Between Us — For Maroofa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--wood:#5c3a1e;--wood-d:#3b2310;--wood-l:#8b5e3c;--gold:#d4a844;--gold-l:#f5d97b;--grain:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .75 -.05"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');--mottle:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="m"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .7  0 0 0 .55 -.14"/></filter><rect width="100%" height="100%" filter="url(%23m)"/></svg>')}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 30%,#1a0f06,#0d0705 60%,#070404);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;position:relative;-webkit-font-smoothing:antialiased}
+.dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.dust-particle{position:absolute;border-radius:50%;background:rgba(255,200,80,.3);animation:float linear infinite}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.4}100%{transform:translateY(-10vh) translateX(30px) scale(1.2);opacity:0}}
+.spotlight{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse at 50% 0,rgba(255,210,100,.14),transparent 70%);pointer-events:none}
+
+.header{text-align:center;margin-bottom:30px;position:relative;z-index:10}
+.header .eyebrow{font-style:italic;font-size:.95rem;color:rgba(245,217,123,.85);letter-spacing:.4em;text-transform:uppercase;margin-bottom:6px}
+.header .title{font-family:'Great Vibes',cursive;font-size:3.2rem;color:var(--gold-l);text-shadow:0 0 50px rgba(212,168,68,.5),0 2px 4px rgba(0,0,0,.8)}
+.header .tag{font-style:italic;font-size:1.05rem;color:rgba(245,217,123,.7);letter-spacing:.12em}
+.scene{position:relative;z-index:10}
+.shelf-wrapper{position:relative;padding:24px 36px 0}
+.shelf-back{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 14px),linear-gradient(180deg,#24140b,#150b05);border-radius:4px 4px 0 0;box-shadow:inset 0 0 80px rgba(0,0,0,.8)}
+.books-row{display:flex;align-items:flex-end;gap:5px;position:relative;z-index:2}
+.book{position:relative;cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .4s;transform-origin:bottom center}
+.book:hover,.book:focus-visible{transform:translateY(-20px) scale(1.03);filter:brightness(1.2);z-index:100;outline:0}
+.book:hover .chapter-reveal,.book:focus-visible .chapter-reveal{opacity:1;transform:translateX(-50%)}
+.spine{width:90px;border-radius:3px 6px 6px 3px;position:relative;overflow:hidden;box-shadow:inset -4px 0 10px rgba(0,0,0,.4),inset 2px 0 6px rgba(255,255,255,.07),4px 8px 24px rgba(0,0,0,.7)}
+.band{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-l),var(--gold),transparent);opacity:.75}
+.band-top{top:12px}.band-sub{top:38px}.band-bottom{bottom:14px}
+.spine-chapter{position:absolute;top:19px;left:0;right:0;font-family:'Playfair Display',serif;font-style:italic;font-size:.58rem;font-weight:600;color:#f7dc8c;letter-spacing:.14em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.spine-year{position:absolute;top:44px;left:0;right:0;text-align:center;font-size:.62rem;font-weight:500;letter-spacing:.1em;color:#e9cf85}
+.spine-letter{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-family:'Great Vibes',cursive;font-size:4rem;line-height:1.2;padding:.12em .22em;background:linear-gradient(165deg,#fff4c2,#f0cd6c 18%,#b8862a 38%,#8a5f17 50%,#d9aa45 66%,#f7e08e 82%,#b88a2c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.lt-m{font-size:3.2rem;padding:.2em .5em .2em .45em}.lt-f{font-size:3.4rem;padding:.2em .45em .3em .55em}
+.spine-title-wrap{position:absolute;left:0;right:0;top:50%;bottom:24px;display:flex;align-items:center;justify-content:center}
+.spine-title{font-style:italic;font-weight:500;font-size:.82rem;color:#fff0b8;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 4px #000}
+.chapter-reveal{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(10px);width:220px;background:linear-gradient(135deg,#1e120a,#2a1a0e);border:1px solid rgba(212,168,68,.25);border-radius:8px;padding:16px;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;z-index:200;box-shadow:0 20px 60px rgba(0,0,0,.9)}
+.ch-num{font-size:.65rem;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;margin-bottom:6px}
+.ch-title{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--gold-l);margin-bottom:8px}
+.ch-desc{font-size:.85rem;color:rgba(245,217,123,.75);line-height:1.5;font-style:italic}
+.shelf-plank{position:relative;width:100%;height:30px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,255,255,.035) 9px 11px,transparent 11px 19px),linear-gradient(180deg,#4a2c1a,#2e1a0e 45%,#1a0e07);border-radius:0 0 3px 3px;box-shadow:0 10px 36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,214,170,.18),inset 0 -2px 0 rgba(0,0,0,.5)}
+.b1 .spine{background:linear-gradient(180deg,#2d1a0e,#4a2912,#2d1a0e);height:310px}
+.b2 .spine{background:linear-gradient(180deg,#1a2835,#213347,#1a2835);height:290px}
+.b3 .spine{background:linear-gradient(180deg,#1e2b1a,#2e4228,#1e2b1a);height:325px}
+.b4 .spine{background:linear-gradient(180deg,#2d1f10,#472f18,#2d1f10);height:300px}
+.b5 .spine{background:linear-gradient(180deg,#1f1a2e,#312a47,#1f1a2e);height:315px}
+.b6 .spine{background:linear-gradient(180deg,#2b1a1a,#432626,#2b1a1a);height:305px}
+.b7 .spine{background:linear-gradient(180deg,#1a2428,#27383f,#1a2428);height:295px}
+.tail{position:absolute;bottom:-20px;left:62%;width:13px;height:34px;background:linear-gradient(90deg,#4f0f1d,#a32f46 50%,#4f0f1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:3;pointer-events:none}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.spark{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#ffd37a 55%,transparent);box-shadow:0 0 8px 2px rgba(255,200,100,.55);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.95}85%{opacity:.5}100%{transform:translate(var(--dx),-108vh) scale(1.1);opacity:0}}
+.rib{position:absolute;top:0;right:13%;width:22px;height:24%;background:linear-gradient(90deg,#4f0f1d,#a32f46 50%,#4f0f1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:top;transform:scaleY(0);transition:transform .55s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.rib.on{transform:scaleY(1)}
+
+/* opened book: built at 520px and scaled DOWN, so text is rasterised sharp */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,6,3,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .7s,backdrop-filter .7s,-webkit-backdrop-filter .7s;cursor:zoom-out}
+.ov.show{background:rgba(10,6,3,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wr{position:absolute;inset:0;perspective:2400px}
+.b3d{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.f{position:absolute;backface-visibility:hidden}
+.leaf{position:absolute;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.lf{position:absolute;inset:0;backface-visibility:hidden}
+.lb{transform:rotateY(180deg)}
+.cover,.back{overflow:hidden;color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:17% 12%;background:linear-gradient(90deg,#000b 0,#ffffff22 3%,#0007 6%,#0000 16%,#0003 92%,#000a),var(--c)}
+.back{background:linear-gradient(90deg,#000a,#0000 20%),var(--c)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 28% 18%,#ffffff18,#0000 55%),linear-gradient(#0000 65%,#0007);pointer-events:none}
+.cover .lab{position:relative;font-family:'Playfair Display',serif;font-style:italic;letter-spacing:.34em;text-indent:.34em;font-size:.95rem;text-transform:uppercase;color:#f7dc8c}
+.cover .big{position:relative;font-family:'Great Vibes',cursive;font-size:8rem;line-height:1.2;padding:.1em .3em;background:linear-gradient(165deg,#fff4c2,#f0cd6c 18%,#b8862a 38%,#8a5f17 50%,#d9aa45 66%,#f7e08e 82%,#b88a2c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.cover h2{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:2rem;line-height:1.25;color:#fae596;text-shadow:0 1px 3px #000}
+.cover .au{position:relative;font-style:italic;font-size:1.2rem;color:#e8d3a2}
+.back .end{position:relative;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);opacity:.85;font-size:1.2rem;letter-spacing:.08em}
+.pages{background:#e8dbba}
+.pv{background:repeating-linear-gradient(90deg,#d8c8a0 0 1px,#f0e5c9 1px 3px,#cbb98f 3px 4px,#efe3c6 4px 6px)}
+.ph{background:repeating-linear-gradient(180deg,#d8c8a0 0 1px,#f0e5c9 1px 3px,#cbb98f 3px 4px,#efe3c6 4px 6px)}
+.pp{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;padding:11% 11% 9%;color:#2e1d0c;display:flex;flex-direction:column;overflow:hidden;line-height:1.38;text-rendering:optimizeLegibility;box-shadow:inset 0 0 46px #8c5f2a40}
+.pp.r{background:linear-gradient(90deg,#0005,#0000 8%),radial-gradient(ellipse at 50% 45%,#0000 60%,rgba(130,85,30,.28)),#eddcb4}
+.pp.l{background:linear-gradient(270deg,#0005,#0000 8%),radial-gradient(ellipse at 50% 45%,#0000 60%,rgba(130,85,30,.28)),#eadab2}
+.pp h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:2em;text-align:center;margin:6% 0 .3em;line-height:1.15}
+.pp h4{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:1.15em;text-align:center;margin:0 0 .8em}
+.pp h4.sec{font-size:1.2em;text-align:left;margin:.8em 0 .5em;color:#5a1424}
+.pp h4.sec:first-child{margin-top:0}
+.pp .pl{text-align:center;letter-spacing:.3em;text-transform:uppercase;font-size:.72em;color:#7e1d33;margin-top:10%}
+.pp p{text-align:justify;hyphens:auto;margin:0 0 .55em}
+.pp p.dc::first-letter{float:left;font-family:'Great Vibes',cursive;font-size:3.6em;line-height:.8;padding:.05em .08em 0 0;color:#7e1d33}
+.pp .au{text-align:center;font-style:italic}
+.pp .orn{text-align:center;color:#7e1d33;font-size:1.3em;margin:.6em 0;letter-spacing:.5em}
+.pp .by{text-align:center;letter-spacing:.3em;text-transform:uppercase;font-size:.78em;margin-top:10%;color:#5a1424}
+.pp .pn{margin-top:auto;text-align:center;font-size:.8em;color:#6d5638}
+.marble{background:linear-gradient(var(--g,270deg),#000a,#0000 11%),radial-gradient(ellipse at 50% 45%,#5a1b27,#33101a 88%)}
+.marble.r{--g:90deg}
+.marble .ded{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18%;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;line-height:1.7;color:#e9cf85;white-space:pre-line}
+.frm{position:absolute;left:0;top:0;pointer-events:none}
+.cap{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;z-index:25;color:var(--gold-l)}
+.cap.show{opacity:1}
+.cap b{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:1.15rem;display:block}
+.cap span{color:rgba(245,217,123,.6);font-style:italic}
+.nav{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;opacity:0;transition:opacity .5s;pointer-events:none;flex-wrap:wrap;padding:0 8px}
+.nav.show{opacity:1}
+.nav .hint{color:rgba(245,217,123,.75);font-style:italic}
+.nav button{display:none;pointer-events:auto;font:inherit;color:#2a1a08;background:linear-gradient(#f0d58c,#b88a3e);border:0;padding:7px 14px;border-radius:3px;cursor:pointer;box-shadow:0 3px 8px #0008}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .pgi{display:none;color:rgba(245,217,123,.85);font-style:italic;min-width:96px;text-align:center}
+.nav.open button,.nav.open .pgi{display:block}.nav.open .hint{display:none}
+.nav.back-view .hint{display:block}
+@media (prefers-reduced-motion:reduce){.leaf,.ov,.cap,.nav,.book,.rib{transition:none}.dust,.spark{display:none}}
+@media (max-width:640px){.shelf-wrapper{padding:24px 12px 0}.spine{width:42px}.spine-letter{font-size:2.3rem}.lt-m{font-size:1.9rem}.lt-f{font-size:2rem}.spine-chapter{font-size:.4rem;letter-spacing:.04em}.spine-year{font-size:.45rem}.spine-title{font-size:.62rem}.header .title{font-size:2.4rem}.books-row{gap:3px}.chapter-reveal{display:none}}
+
+/* Requested spine typography: Great Vibes for all seven book titles */
+.spine-title{font-family:'Great Vibes',cursive!important;font-style:normal!important;font-weight:400!important;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#d9aa45"/><stop offset=".65" stop-color="#8a5f17"/><stop offset="1" stop-color="#f0cd6c"/></linearGradient></defs></svg>
+<div class="spotlight"></div><div class="dust" id="dust"></div>
+<div class="header"><div class="eyebrow">The Sky Between Us</div><div class="title">For Maroofa</div><div class="tag">ten years in seven books</div></div>
+<div class="scene"><div class="shelf-wrapper"><div class="shelf-back"></div><div class="books-row" id="booksRow"></div><div class="shelf-plank"></div></div></div>
+
+<!-- BOOK TEXT: one block per book. "## Heading" starts a section; blank-line separated paragraphs; *italics* supported.
+     To add a book, paste its text into the matching block (ch2 … ch7). The Preface is added automatically. -->
+<script type="text/plain" id="ch1">
+## Red
+Every story about a friendship begins in the wrong place. Someone always says it began on the day they met, and someone is always wrong. It began earlier, in a room, among seventy-one other people, on a day when nothing happened at all.
+This one begins with a colour.
+Before she was anyone to him, she was only red.
+The school had four houses: Faith, Justice, Loyalty and Truth. The boy belonged to Faith, which meant blue. The girl belonged to Truth, which meant red. On the mornings when the whole school stood in line, each house gathered in its own colour on its own side of the ground, with a long stretch of dust between the rows and a teacher walking its length like a man inspecting a fence. Nobody looked across. There was nothing across to look at.
+If you had asked the boy in 2016 what he knew about her, he would have answered at once. Red. Then he would have run out of things to say.
+He knew her name, the way you know the name of a street you have never walked down.
+This is the story of how that changed. It is told in the third person, by someone who has promised to be honest and has not promised to be quick. The two people at the centre of it will not be named, not yet. Two names belong at the very end of this story and nowhere else, and the reader will have to trust that they are coming. They are not good names. But they are the point.
+## The Year Nothing Happened
+Class 6D had seventy-two students and one monitor, and the monitor was a boy with a piece of chalk.
+The blackboard was his territory. Whenever the teacher stepped out, he walked to the front and wrote the names of the talkers in a column, and the column grew like a rumour. A monitor, he had decided, was a kind of lighthouse keeper: he learned the room by what moved. Before the first bell he stood near the front and watched it fill. Who came in late, and with which excuse. Who had taken someone else’s seat. Whose voice would be the first to rise. He noticed the loud ones best. Loud people make themselves easy to notice, and the boy, who had seventy-two people to keep in order, was grateful for them.
+Near the middle sat a group of girls whose laughter arrived a few seconds before they did, the kind of friends a room remembers, the kind teachers learn first and forgive last.
+And among them, a little to one side, like a comma in the middle of somebody else’s sentence, sat the quiet one.
+She was very quiet, the kind of quiet that asks nothing of a room and takes nothing from it, so the room, being a room, gave her nothing back. Each morning her name was called and each morning a voice answered so softly that the teacher said louder twice and then, being busy, gave up. The boy heard the answer only because he happened to be standing close. Then he turned to the next name.
+A year is three hundred mornings, more or less. He spent every one of them in the same room as her: the same bell, the same teachers, the same small walk from the door to the desk. He filled the board with other people’s names again and again, and he could not have told you what her handwriting looked like.
+Years later, this would embarrass him more than almost anything. He had sat in a room with someone who would matter more than everyone in it, and spent the whole time noticing everyone else.
+On the last day of the year, he wiped the blackboard clean. Over three hundred mornings he had written half the class onto it, some of them more than once. There was one name he had never written, and he could have picked her out only by her colour.
+He did not know it yet, but the year was already over, and he had not been in it.
+The next time, on the first morning of a new section, a teacher the entire school feared would do something nobody expected of her. And the boy would look up.
+## Seven-A
+The first morning in a new section always goes the same way.
+There is a new door that sticks, a new smell of floor polish and old chalk, and a room of benches nobody has been assigned to yet, so everyone stands in the doorway like passengers at a station deciding which platform is theirs. And everyone, without being told, does the same thing. They count. They look around the room and count how many faces already belong to them.
+The boy counted, and she was in the count.
+He knew her, in the sense that he had spent an entire year not knowing her. He stood in the doorway with that thought and found that it did not go away when he put it down. If he had looked up even once in 6D, they might have begun a year earlier. One more full year of whatever this was going to become. He did the arithmetic quickly, then slowly, then once more for luck. The answer never changed. It was a year he could not get back, and he would spend the years that followed never entirely giving up on it.
+Then the teacher walked in, and the room forgot about arithmetic.
+## The Ideal Girl
+She was the most ruthless teacher in the school. She did not enter a room so much as occupy it. Seventy-odd children who had been shoving each other a second earlier found that they were suddenly sitting very straight, with their hands on their desks as if the desks might float away. It was said that a girl in the year above had once cried for a week over a single comment on her handwriting. Whether that was true did not matter. The story had done its job.
+Her approval was rarer than a holiday, and everyone knew it, so nobody expected what happened next.
+She let her eyes travel slowly along the benches, the way a person scans a shelf for a particular book. They stopped.
+“Stand up.”
+The girl stood. She was the quiet one from the middle of 6D, a little to one side, as always.
+“Look at her,” the teacher said, to the whole room. “This is what a student looks like.”
+Nobody breathed. A bench creaked somewhere. The teacher went on, and what she praised was the uniform: how neatly it was worn, every fold where a fold should be. And the hair, so carefully combed and, if the boy was remembering it correctly, tied back in a ponytail. She spoke for what felt like a long time and was probably under a minute, and the whole room listened, because it was the first time anyone had heard her praise anyone.
+And the girl herself, who had never asked for anybody’s attention, received it the way she seemed to receive everything: quietly. She did not smile and she did not blush. She stood with her eyes slightly lowered, waiting for it to be over.
+The boy watched her through all of it. It was the first time he had looked at her for longer than it took to count her. Then the teacher said “Sit,” and she sat, and the room let out its breath.
+The teacher was right, in the way people can be right when they judge only what they can see. She noticed the uniform. She noticed the hair. What she could not have noticed, because nobody could have yet, was the real reason the girl in front of her was ideal. A first morning cannot show that. It would take years to appear, one small moment at a time, and some of the moments would be ones the girl herself would never know anyone had seen.
+For now it is enough to say that the well-dressed girl in the ponytail would turn out to be the best person he would ever meet, and quite possibly the greatest diva.
+In 6D, he had a whole year and did not look. In 7A, he had a single morning, and looked.
+That was the entire difference. It would take him a long time to understand how much it was.
+## Aisha
+A word about Aisha, because without her this book would not exist.
+The boy had known her long before Class 7. In Class 5, she had been drinking water, and he had decided that this was the perfect moment to be irritating. What exactly he did, he has never been able to defend. Aisha did not find it funny. She lowered the bottle, and her irritation went through its stages like weather: a look, a silence, a sentence with no jokes in it. When she ran out of words, she slapped him across the face.
+It was a proper slap, the kind with a sound, and the room heard it.
+Within a day or two, it had become one of the funniest things that had ever happened to either of them, and she apologised for it. After that, he never had any trouble talking to her.
+It also taught him a rule he has kept ever since: never interrupt anyone while they are drinking. It can cost a slap.
+This mattered more than it sounds. The boy was an introvert, the kind who treats a conversation as a hallway to be walked through quickly. With Aisha he was comfortable. With almost everyone else he was waiting for the conversation to end. For a person like that, a friend like Aisha is a doorway.
+In 7A he was made monitor again. Aisha was in his section again. And so, as it turned out, was the small corner of the world he was about to fall into.
+## The Seating Plan
+The same teacher had a habit of interfering.
+Class activities, class arrangements, the small politics of who stood where: nothing was too small for her opinion. One afternoon, in the middle of a different thought, the way a person rearranges a shelf while thinking about something else, she redid the seating plan.
+She probably did not give it a second thought. The boy would give it many.
+There were four rows in the class. The girl was placed on the second bench of the second row, in the middle, with Aisha on one side and another girl on the other. The boy was placed on the bench directly behind hers.
+That was all it was. One bench of distance, and a teacher with a seating chart who had no idea where she was putting his life.
+## The Bridge
+The boy cannot tell you who spoke first.
+He has tried. He has gone back to that classroom many times and searched it for the first sentence, the first joke, the moment one of them turned around. He finds the benches and the chalk dust and the light from the high windows. He finds nothing else. Only the feeling that it had already begun, the way you wake up in the middle of a song.
+What he can say is that it happened through Aisha.
+She sat at the girl’s side, and the boy sat one bench behind, and Aisha, who was comfortable on both sides of that arrangement, turned her head one day and made the introduction nobody had thought to make. After that there was a sentence, and then another, and neither of them could have said which one counted.
+Aisha was the bridge. She stood between them, easy on both sides, and the boy crossed over without noticing he was walking. She deserves the credit. She has always deserved it, and it is given here in writing so she can never say it wasn’t.
+Slowly, he began talking to the girl. Slowly, he began to learn who she was. And somewhere in that slowness, he stopped being the boy behind the quiet girl and became something he had no word for yet.
+A friend.
+## Snow Queen
+That year she played Clash of Clans, and her id was Snow Queen.
+It is the sort of fact that sounds like nothing and turns out to be a portrait. Given a blank space and the freedom to call herself anything at all, the quietest girl in the room chose a queen, and chose snow: cold from a distance, pale, silent, and entirely her own. He did not see it then. He would see it years later, when he finally understood that red had only ever been her house, and that white was what she was.
+He has kept the name, the way he keeps most of what she has given away without noticing.
+## The Far End of the Bench
+This telling is going to leave a part of the story out.
+Things happened between them that year. There were arguments, and for a while the arguments hardened into what can only be called a boundary. One of them began with a fight between the boy and Aisha, after which he stopped speaking to either of them, and for a short while the distance was real. The rest belongs to the two of them, and it is not going to be written here.
+But one change can be told.
+One afternoon the teacher with the seating chart looked at it again and decided it could be improved. She read out the new plan the way a person reads out a verdict. The girl listened for her place, and the boy listened for his.
+She was moved to the first row. He stayed in the second.
+She had not asked for this, but she had not argued with it either. She picked up her bag and walked to the front of the room, past the bench where she had sat for months, and settled herself on a bench that put a whole row between them. She did not want to sit anywhere that would put them side by side. The boy watched her go, and watched the back of her head get smaller, and it hurt, and he will not pretend otherwise.
+For a while there was a boundary where a bench used to be.
+But some friendships mend themselves when nobody is looking, and this was one of them. There was no grand reconciliation, no speech, no moment anybody could point to afterwards. Things settled on their own, quietly, as if the friendship had gone out of the room and come back in. What followed felt like a fresh start. Perhaps that was the first sign that this friendship could survive being damaged.
+She found her own circle that year. Aisha was one of the closest, along with a few others, and the boy remembers each of them even now. It was a good circle, and he was happy just to be somewhere near it.
+## The Monitor
+A monitor has duties, and the boy had his.
+He was supposed to keep order. When the teacher stepped out, he walked to the front, picked up the chalk and wrote the names of the talkers in a column, and the column grew like a rumour. It was a small power, and he used it with the seriousness of someone who has been handed a very small crown.
+But there was one corner of the room where the system broke down.
+It happened more than once. The teacher would leave, the noise would rise, and the boy would reach the blackboard with the chalk already between his fingers. He would write a name, and then another. And then, from the second bench of the second row, there would come a voice, low, a few words to Aisha, a laugh she tried to hold back. He would hear it. He would stand there with the chalk, facing the board, and let the moment pass.
+He never wrote her name. Not once, in all of Class 7. He could have given anyone in the room a thousand reasons for it, and not one of them would have been the real one.
+People noticed. A monitor who cannot see one particular bench is not a very convincing monitor, and a monitor with a friend in the class is, in the words of someone who has thought about this too long, a compromised institution. He was told he was being partial.
+It cost him sometimes. But he would stand there afterwards and ask himself the only question that mattered, and the answer came back the same each time: how could he do that to a friend? Not then, and not ever.
+There was one more crime, and it should be on the record.
+It was an ordinary period with an ordinary teacher, the kind of class that is forgotten the day it ends. The boy, who was the monitor of that very room, leaned toward Aisha and the girl and said, quietly, that now would be a good time to leave. They left. He stayed long enough to look like a person who had seen nothing. Then he got up and followed them out.
+He had been trusted to keep a room in order, and he had just helped to empty it. It was a misuse of everything his position stood for.
+It was also, without question, one of the most fun things he did that year.
+## The Race
+There was an athletics competition that year, and the girl took part.
+The boy cannot tell you how she ran. He cannot tell you where she finished. The result is gone, the way results go.
+But she was there on the starting line with the others, the quietest girl from the middle of 6D, and he remembers that it felt like something worth remembering. Details disappear. That feeling has not.
+## Blocked
+The strangest stretch of Class 7 came right at the end of it, around the turn of 2018, sometime in late January or early February.
+She joined Facebook. It was her first social media account, her first step into that loud, crowded world, and one of the first things she did there was send the boy a friend request.
+It arrived at night. He accepted it, and he was happy in the particular way you are happy when a small thing confirms something you had hoped for. Nothing had been said. Nothing had needed to be. He went to sleep like a man who has received good news and has told nobody.
+In the morning, he looked for her, and she was gone.
+He searched her name. Nothing. He searched it again, slower, in case he had typed it wrong, the way you look for your keys in the same pocket twice. The result did not change. And slowly, the way a cold comes up through a floor, he understood what had happened.
+He had been blocked.
+All the happiness of the night before turned over and became confusion. He lay there going back through the last twenty-four hours like a man searching a house for a crime he did not remember committing. What had he said? What had he done? A friend request at night and a block by morning was not a change of mind. It was a verdict, and nobody had read him the charge.
+At school, he asked her what had gone wrong.
+He does not remember what she said.
+It was only when he got home and opened his messages that the whole thing came apart in his hands. She had texted him the night before. She had asked which day’s routine they were supposed to follow the next day. It was an ordinary question, the kind asked a hundred times in a school year. He had never seen it. He had not replied. And so, from where she was sitting, a boy she had just added had read her message, said nothing, and vanished.
+As quickly as it had begun, it ended.
+He had one option. He made a new account. He wrote to her, and he apologised, plainly, with no excuses, and he waited.
+She added him back.
+That was the first time he apologised to her. It would not be the last. He is very good at it now.
+## Two Bad Names
+It was in those same two months, between the blocking, the begging and the daily chatting that followed, that they acquired names for each other.
+They were not the names their parents had given them, and they were not good names. The narrator admits that much now, so that nobody can accuse him of being blind to it. Said aloud, in the wrong room, they would have made a stranger wince.
+But they belonged to the two of them. A nickname is only a name to everyone else. Between two people, it can become a private language, a door with only two keys. Once they had them, there was a way of speaking that nobody else could follow, and neither of them ever mentioned it. It simply began, the way a path begins when enough people keep walking the same way.
+The names are not given here. They have somewhere to be, at the end of the whole story.
+They talked on Facebook every day, a little at a time. Nothing important was said. A joke, a question about homework, a complaint about a teacher. And without either of them making anything of it, the friendship kept growing in the evenings, in the gaps between the school days, in a place the teachers could not see.
+## The Notes
+Then there were the Sanskrit notes.
+One day she was scolded for not completing them and told to finish. The boy sent her photographs of his own notebook, but there were too many pages, and photographs, it turns out, do not write themselves. So he did what any sensible person would do.
+He offered to write them for her.
+It was the hardest writing task he had ever undertaken. Sanskrit, a language he could not afford to get wrong. A running period, with the clock against him. A classroom full of people, and friends of his who were determined to be a nuisance every time he picked up the pen. He wrote as much as he could. He wrote like a man defusing a bomb.
+That evening, she messaged him on Facebook. She wanted to know what he had done to her copy.
+He sat staring at the screen, going through every page in his head, trying to work out what he could possibly have done wrong this time. He still does not know. He has had years to think about it, and he genuinely does not know.
+But if he is being honest, he would write them again.
+## 22 February
+Her birthday falls in the middle of the final exams, on 22 February, a date that always gets lost somewhere between revision and nerves.
+In 2018, for the first time, he wished her a happy birthday.
+It was not grand. It was only a few words, sent on a day when everyone was thinking about something else. But it meant something to him. Most important days arrive like that: without an announcement, looking like any other day, until much later, when you realise what they were.
+By the end of Class 7, they were good friends. Even then he understood that this was only a foundation, and that there was more to come.
+## Red and Blue
+In 6D, all he knew about her was a colour. Red.
+He was blue. She was red. Two houses, two colours, one bench apart.
+The long stretch of dust between the rows, which nobody ever looked across, had been crossed without anyone noticing, the way a river gets crossed in a dream.
+A colour, a bench, a block, a notebook and a birthday wish. It does not sound like much when it is said aloud. But those were the beginnings of something he could not have understood at the time.
+And perhaps that is how the most important stories begin. Not with a grand moment, not with a promise, not even with the knowledge that something important is happening.
+Sometimes all you have is a colour.
+And then, one day, you realise you have a whole story.
+</script>
+<script type="text/plain" id="ch2">
+## Aurora
+In the far north, the sky sometimes lights up on its own. Nobody orders it and nobody can promise it. The people who live there say you cannot go looking for it. You can only be outside, on the right night, when it happens.
+The year that followed was like that, though nobody in this story would have called it anything at the time. It had no name. It was just Class 8.
+## The Uninvited
+Not everyone who passed through her year had been invited.
+There were a few people in it, scattered across the months, who were there without being asked and, he suspected, without being wanted. She never said so. She was not someone who said such things. But the boy, who watched her more closely than he admitted, could tell. They were a headache, every one of them, to a girl who had never tried to involve herself in much. She asked very little of a room, and a few people took it anyway.
+They will not get names in this book, and most of them will not get more than a sentence. This is the story of a year that was lit, and he never counted them as part of the light.
+## The Month Between
+The February exams ended, and the school did what schools do. It shut its doors, switched off its bells and sent everyone home for a month.
+For the boy, this should have been a problem. Everything they had so far had been built out of the school: a bench, a blackboard, a bell that told them when to turn around. Take those away, and what was left?
+What was left, it turned out, was Facebook.
+They talked every day through all of March. Nothing important was said, and that was the point. It was the kind of talk that cannot be summarised afterwards, because it was never about anything: the small, unnecessary things two people say when they have nothing to report and no reason to stop. Whatever had begun in the winter had survived a month without a classroom.
+## A New Uniform
+Then came April 2018, and the new session began at last.
+There was one change everyone knew was coming. From Class 8, the girls moved from shirt and skirt to salwar suit. It was small and inevitable, and the boy had been waiting for it more than he would have admitted. In the weeks before, he had teased her about it, loudly and often, about how she would look once she was wearing one. He had made it sound like a disaster in the making. It was a long-awaited joke, and he intended to cash it in on the first morning.
+She did not give him the chance.
+On the very first day, she walked in wearing the tracksuit of her red house, and not the new uniform.
+The boy took a moment to adjust. He had spent a month preparing his material, and there it was, wasted in the doorway, in the colour he had first known her by.
+For the record, since this is a record: there was no real mocking in any of it. She looked as pretty as she was. He just did not know how to say that, so he said something else.
+She might not remember any of this. He does.
+## Floors
+There was one more change that April, and it was bigger than the clothes.
+The sections had been reshuffled. The boy and the girl were no longer in the same class. Her room was on the ground floor, and his was on the third, three flights above hers. The bench, the chalk, the shared mornings and the girl on the second row all belonged to last year.
+It was only a staircase. It felt like a good deal more.
+## Before the Bell
+The first thing the new arrangement did was teach the boy how to use a staircase.
+There were three flights between his room and hers, and each morning he took them at a speed that would have alarmed anyone who knew how seriously he took his duties as a monitor. The assembly bell was the deadline. Before it rang, there was a short, precious window in which the whole school drifted toward the ground, and in that window the boy and the girl met on the assembly ground.
+They walked. That was all it was, and it was everything. Round after round of the ground, in the minutes before assembly, with no destination and no topic, they talked about the day ahead and the day behind. By the end of the year he could not have told you how many rounds he had walked with her. It was a very large number.
+Class 8 was the year they grew close.
+## The Empty Mornings
+He waited for her every morning. He did not announce it, and he would not have admitted it, but it was the first thing the day was built around.
+And then there were the days she did not come.
+Those were the worst days of the year. He would come down the three flights, look for her at the usual place, and find an empty space where she should have been. He would stand a little longer than made sense. Then the bell would ring, and he would go back up and spend the rest of the morning guessing. Had she come after all, and gone straight to class? Was she late? Was she ill? He had no way of knowing until break, so he sat through the lessons with a question inside him that nobody else in the room could see.
+It was an unfair thing for one person’s absence to do to someone else’s day, and he knew it. He never told her.
+## Lunch, and the Last Bell
+The mornings were theirs, but lunch belonged to everyone.
+At the break, the boy found his way to a group that had formed around a long table of shared tiffins. There was a friend of his, his partner in most of what that year contained. There was Aisha, who had crossed the sections as easily as she had once crossed the benches. And there was the girl, and a few others, and the noise a group makes when it has no purpose except to be together.
+After the last bell there was one more meeting, a short one, at the gate or on the stairs, before the day closed and everyone was swept home. It lasted a moment. He would take it.
+It was not what they had had in Class 7. There were no shared benches now, no blackboard, no chalk, none of the small crimes that need a classroom. But the year was good, and it was good in its own way: lighter, freer, and in a strange sense more chosen. Nobody was putting them together any more. They were doing it themselves.
+## The Specs
+One lunchtime, he was talking to her when someone he knew shoved him.
+It was not a real fight, and it did not begin as one. But a push turned into words, and the words into an argument, and in the middle of it he went down. He remembers the ground, and the sound his specs made when they hit it.
+And he remembers that she did not leave.
+She could have stepped back from a scene that was none of her making. People do. She stayed exactly where she was.
+His friends picked him up. Somebody brushed the dust off his shirt. He was still a little dazed and a little ashamed, and he could not bring himself to look at anyone.
+Then she bent down, picked up his specs, and gave them back.
+She did it without a word and without making anything of it. It was the kindest thing anyone did that day, and it was done so quietly that he almost missed it. He put them on. The world came back into focus, and she was in the middle of it, in her kindest form: the one who had not gone anywhere.
+## Where the Line Was
+There were also boys that year who did not know where her boundary was.
+They crossed it carelessly and loudly, and they never learned it was there. It made him angry each time, more than he knew what to do with. That was not how you talked to her. He wanted to stop every one of them.
+He did not always know how. But he never thought it was not his business.
+## The Chocolate
+In April, in the first few weeks of the session, she gave him a chocolate.
+It began the day before. She had said something about chocolates, and he had asked her about it, lightly, the way you ask a question you do not expect to matter. The next day, at lunch, she brought him one.
+She would not count it as anything, and she does not recognise it now. But he remembers it exactly, and he remembers what it felt like to be handed something by her.
+It sounds like nothing when it is said out loud. He remembers it anyway.
+## A Girls’ Matter
+There was one incident in Class 8 that the boy has never been able to file under any heading.
+It began as something between girls, which meant he had no rightful part in it. A girl from his own section had used a line from the girl’s Facebook bio, the sentence she had chosen to describe herself, as a caption on her own post. The girl noticed, and said so, and the dispute that followed was sharp. Neither of them was the type to let go. That was all the incident was, and it grew. The details are something he has chosen not to carry, because what mattered was who it was happening to.
+He was asked to defend her. He would have done it without being asked. She was perfectly capable of standing up for herself, but he stood for her anyway, and only for her, not for both of them. He tried to end it in whatever ways a boy of his age and standing could. He talked. He mediated. He used what small influence he had.
+It was, in the language of that age, a crazy week.
+And now, years later, he has only one question about it. Did I do the right thing?
+He believes he did what a friend would do.
+Did he?
+He does not know.
+## The History Notes
+A quieter thing happened that year, and it began with a teacher.
+The girl was being taught history by a very good one, and the boy was not. He noticed the difference in how she spoke about the subject, with an ease that made it sound worth knowing. And so, in the way that two people who share things end up sharing everything, he asked to borrow her notes.
+It ran the other way from the Sanskrit notes of last year, when he had written hers. This time she was the one lending. She handed him her history copy, and he took it home like a man carrying something that might spill.
+What he remembers most is the handwriting. It is a small and strange thing to remember, but the page had a look to it, and it stayed. His own handwriting had been praised for years, by teachers and relatives, with a regularity that had gone to his head. Hers, to be honest, was not good. But it was clear. Every word could be read, and it still can. His has slid steadily downhill, until it can no longer be read by an ordinary person. She would now need a very high IQ to decode what he writes, even in simple English.
+He returned the copy, for the record. He was not going to keep it.
+## Dairy Milk Silk
+There was a chocolate in Class 8 that she never received, and she has never known about it.
+It was a Dairy Milk Silk, the kind with the purple wrapper, which that year had the status of a small luxury. The boy had bought it for her. He had planned it, which was not like him, and he carried it to school in his bag with the care of a person transporting something he is not allowed to admit is fragile.
+That was the day she did not come.
+He found out at the usual place on the assembly ground, in the usual way: by waiting a little too long, and then by going upstairs with a question. He had the chocolate. He had nobody to give it to. So he kept it for lunch, hoping she would turn up after all, and she did not.
+A friend of his, sitting beside him at the lunch table, saw the chocolate and did what a friend does with a chocolate he has not been told about. He gave it to somebody else.
+The boy found out afterwards. It was gone before he could reach it, handed over and eaten, and he did not take it well. There was an argument. That was meant for her, he said, and his friend, who had not known, said what people say when they have done something irreversible by accident. It was not much of an argument. A chocolate cannot be un-given. It was just that, for a short while, it felt like it mattered more than anything else on that table.
+She does not know about any of this. She was absent that day, and nobody told her. This is the first time she is hearing it.
+## Goldfish
+She, in her turn, remembers a chocolate that he does not.
+She told him this only recently, as a thing she had always known: that he once gave her a chocolate, and that Aisha took it from her. The boy listened with the polite attention of a man being told the plot of a film he has never seen. When was this? In which year? He does not know. He has no memory of giving it, and none of it being taken.
+He had thought for years that she was the one with the memory of a goldfish. It turns out the problem is shared, and perhaps even transferred. She has lost the chocolate that he kept, and he has lost the one that she kept. Between the two of them they have one complete memory, but it is in pieces, and each of them is holding half.
+## The Future Captain
+She had a plan for him, and she had it long before he did.
+It would not take effect until Class 9, when the school would form a student council and a few students would be chosen for it. But the girl had decided, sometime in the middle of Class 8, that he was going to be one of them, and she wanted him ready. She said so often. It was never a question and never a hint. It was the same sentence, arriving again and again, the way you keep telling someone the way home.
+She had a name for what she thought he would become. She called him the future Faith house captain.
+“Imagine,” she would say, “you on stage as the Faith house captain, and you say, my friend.”
+He would laugh and say something that made light of it. She never seemed to be joking. She said it the way you describe a place you have already seen.
+She was the first person who trusted the boy, and she did it long before anyone else had a reason to. It was the kind of trust that arrives early and without evidence. Nobody had offered it yet, and she did not wait for them. And she was right. Her instinct about people was one of the quiet facts about her, and as far as he can tell, it has never once turned up wrong.
+He does not think she remembers any of it. He has kept it anyway.
+## All the Best
+There was one thing she corrected, and she corrected it every time.
+She was optimistic, in a quiet way that did not announce itself. When the boy wished her luck, before an exam, before a test, before anything that needed it, she would stop him on the second word.
+“Not best of luck,” she would say. “All the best.”
+He never found out why. Perhaps she did not put much faith in luck. Perhaps she thought it was a thing you left to chance, and she would rather wish for something you could choose. He never asked, and she never explained. He simply adapted. From then on it was all the best, for her and for everyone, and he is still saying it.
+## 22 February
+Class 8 ended the way the year had begun, on a date he would not forget.
+The last exam of the finals fell on 22 February 2019, which was also her birthday. It was a coincidence of the calendar, and neither of them had arranged it. The paper was long, and he wrote it with half his mind elsewhere.
+When it ended, he did not go home. He came down the three flights with his hand still tired from writing, and he found her.
+She was not alone. Behind her, a few steps back, walked a boy from her section, one the boy had no wish to see. He felt conscious of it the moment he looked: the small, sharp sense of being watched by someone who should not have been looking.
+But when she saw him, she came forward. She did not look back once, and she walked straight toward him as if there were nothing behind her at all.
+He does not remember what the other boy did, or what his face said. He did not look. That boy will not be given a name here, or another page.
+He wished her a happy birthday. Then he gave her a chocolate.
+It was not much, and it was not meant to be. There was no card and no speech, only a chocolate handed over after an exam. She took it, and they went off talking, the way they always had.
+That was the end of Class 8, and it was a very good one.
+## Aurora
+The lights in the north can’t be planned for.
+The boy had spent a year going outside. He had waited at the gate, and walked the ground, and climbed three flights to look for an empty place. He had not known what he was waiting for. When the last exam ended and the chocolate was handed over, he did not know it either.
+He went home that day believing the sky was something that stayed. It did not occur to him that a light nobody had ordered could go out the same way. There would be another session, another April, another morning on the ground. He was sure of it.
+But for one year, without anyone having arranged it, the sky had been lit.
+</script><script type="text/plain" id="ch3">
+## Static
+A radio does not go quiet all at once.
+First the voice thins. Then there is more hiss than words, and you lean toward it, turning the dial a fraction left, a fraction right, as if the station might be hiding just behind the noise. Then one morning you reach for the station you have listened to every day for as long as you can remember, and there is nothing there. Not a song, not a crackle. Only the sound of a room with the sound turned off.
+Nobody tells you when it happened. You find out by reaching for it.
+## Class 9
+The new session began in 2019, and it was nothing like the one before it.
+For a little while, there was still talk. A message, a reply, a joke that arrived a day late and was answered with a laugh that arrived two days after that. Facebook held up the shape of a friendship the way a porch light holds up the shape of a house, long after the people inside have stopped coming home. The boy kept checking it. He told himself the gaps were just gaps.
+Then something felt off.
+He could not have said what. There was no sentence, no quarrel, nothing he could pick up and examine. It was more like a change in the air before weather, a wrongness that had no address. The replies came more slowly, then less often, then not at all. His own grew shorter, as if the words had started to cost something. And one day, without anybody deciding it, the conversation was over, and the screen between them was only a screen.
+The meetings went the same way, but faster, and more quietly.
+All of Class 8 had been built on them. The walks on the assembly ground before the bell. The gate. The stairs. The last minute at the gate, before the day closed, which he always took. They had been the shape of every ordinary day, and now they did not happen. He had never been able to count the rounds he walked with her in Class 8. Now the count was easy. It was zero. He did not stop them, and as far as he could tell, neither did she. They were simply not there anymore, the way a path in a field vanishes when nobody walks it.
+He kept expecting someone to say something. Nobody did. The year went on around the two of them, loudly, and in the middle of it was a silence the exact size of a person.
+## Instagram
+In Class 9, she had an Instagram account.
+She never followed him.
+It is a small thing, and he would not have counted it as evidence of anything. But it was the kind of fact that, once noticed, cannot be un-noticed, like a missing step in the dark. The question came up between them at some point, and when it did, she asked him not to remember it. She had no answers for it.
+He has tried to do as she asked. He has not entirely managed. But he has stopped needing the answer.
+## What He Did Not Know
+He does not know what caused it.
+He has gone over it more times than he could count. He has turned the year over like a stone, looking for the crack. There was no argument he can name, no sentence he can point to and say, there, that was it. There was only a tension that arrived without a source, and stayed.
+What he believes, though he cannot prove it, is that one step from him might have ended it. One word. One walk across a corridor, one what happened?, and whatever it was might have come apart in his hands, the way things do when someone finally touches them. He tells himself he could have fixed it. For a long time he did not forgive himself for how simple it seems now.
+And he did not do it, and he does not fully know why. He has wondered whether it was pride, whether he had become, without noticing, the kind of person who waits for the other to move first. He has wondered whether he was stubborn, or hurt, or simply afraid. He has never found out which.
+What he knows is the shape of the not-doing. He could have asked her, plainly, for an answer. But asking would have meant speaking, and speaking would have meant taking a step he was not ready to take, not even a little. And what would he have asked? That was the part that closed the door. He had no answers of his own, and how do you ask someone to explain a silence you cannot explain yourself? He had no question to bring her, only a missing place where the friendship had been.
+So he waited. He called the waiting patience, and then he called it pride, and at last he stopped giving it a name.
+## The Same Ground
+She was still there. That was the part he could not bear.
+If she had moved away, or changed schools, or vanished into some other city, there would have been a kind of mercy in it. A loss has edges when its object has gone. But she was on the same campus, in the same lines, in the same light. He saw her almost every day.
+He saw her with the friends they had in common, the loud and easy ones, the group a room remembers. He saw her crossing the ground, walking the same ground where they had walked more rounds than he could count, and she was walking it now with someone else, or alone, or not at all. He saw the back of her head, and the way she walked, and the small, particular way she held herself, and each time something inside him leaned forward like a man at a window.
+And he did not go over.
+There were days when people reminded him. Lightly, the way people do, as if it were nothing: Aren’t you two friends? Weren’t you always with her? A mutual friend would say it in passing, with no weight, and it landed on him like a hand on a bruise. He would smile, or shrug, or change the subject. He never went ahead.
+Aisha was there too, easy on both sides as ever, and for once even she could not build a bridge out of nothing.
+The distance between them was perhaps forty feet of dust. He had crossed it once without noticing. Now he could see every step of it, and he stood on his side and could not move.
+It was the same school, the same ground and the same sky. It was the farthest they had ever been.
+## October
+In October 2019, something began to go wrong in him that had nothing to do with her.
+It began as anxiety. Then came the panic attacks, and by the end of the month it had settled into something heavier and more constant, a depression that did not lift when the day did. The days were hard. The nights were worse. Every night, as the house went quiet, a feeling arrived that he can only describe as dying. It was not a fear of death, not at first, not while he was in his senses. It struck the moment the lights went off and took the whole of him, entire, every night, and then it was morning and he was supposed to get up.
+*I started having panic attacks, and I did not tell anyone.*
+This is not a story about him. It is the story of a friendship, and of a grief, an apology and a lesson, and all three belong more to her than to him. The years of his depression fit in no one chapter, so they are put here, briefly, because the year is not honest without them.
+It lasted three years.
+## What He Could Not Say
+There was one thought that came back more often than the others.
+If she had been there, it would not have been so hard to tell her. It had been awkward, even disturbing, to carry it alone, and he did not know how to say it to anyone. But with her it would have been possible. She would have known what to say. She always had a better way of looking at things than he did, and she would have given it to him gently, the way she gave him everything.
+But she was not there, not in a way that would have let him say it. And the question that followed was a harder one, and he asked it in the dark: Was it her job to fix this? Was it wise to wait for one person to be the way out?
+That was his reading then. It is not his reading now. He understands today that her worth is more than a shoulder to carry a thought. A friendship is meant to run both ways, and in all those months of silence he had never once asked how she was. To crash his entire weight into her life after months of silence, as if she were a service he could draw on when it suited him, would have been unfair to her.
+The only thing he could have done was go back in time, find a corridor, and talk to her. He would give a great deal to do it. He cannot.
+People do not value certain things until they are gone, and then they regret it. He had always known that sentence. He had read it, and heard it, and nodded. But it had been a sentence, and now it was an address, and he lived there.
+Did he regret it?
+Yes. He did.
+It was the worst year of his life. A thing that had become so meaningful, so unlike anything he had had before, was simply ruined, and his own hands had been part of it. He still does not know the whole of why, only his share in letting it go. He did not know then whether he owed her an apology for it, or how one would even begin. He only knows that he has learned something he will not unlearn: that you value a person not for your own convenience, but for good.
+## The Stage
+In January 2020, near the end of the session, there was an assembly.
+It was a morning like any other. The school stood in its houses on the ground, in the long coloured lines, with the same stretch of dust between the rows. A teacher read from a list. And in the middle of the list, the boy’s name was called.
+He was a member of the council.
+It was not what he had wanted, and it was not what she had said. In Class 8, she had told him again and again to imagine himself on a stage, as the Faith house captain, saying my friend. Now he was on a stage, but a smaller one, and the position was not the one she had seen for him. He felt the disappointment as a plain, specific weight.
+He stood there in front of the whole school.
+She was on the ground that morning, somewhere in the lines. He did not see her.
+And it did not matter, because the silence was too strong for either of them. A stage, a name, a reason: he could have used any of them to cross the ground and speak. It was the one morning in a year when he had every excuse to go to her, and he could not use it. He stood on the stage, and the school stood below him, and somewhere in the rows there was a person who had once said imagine it as if she had already seen it.
+She did not cross the ground either.
+Nobody said my friend. It was the line she had imagined him saying, and there was no one on that ground he could have said it to.
+## What He Remembered
+Years later, when he tried to remember her properly, he found that the things that came first were not the ones the teacher had seen.
+The teacher had called her the ideal girl, and she had been right, but only about the part that can be seen from the front of a room. The uniform and the ponytail were the smallest part of it.
+In 6D, all he had known of her was red. Her colour was white. It was her favourite, and it was what she was: quiet, peaceful, a colour that asks nothing of a room and takes nothing from it. But even that was too small. She was more than a colour, and he had needed the farthest distance he had known to learn it.
+She was very fair. He has sometimes thought of the moon, and thrown the comparison out as too much, and then thought of it again. There was a shade of brown near the ends of her hair, if he is remembering it correctly, and it sat well against her skin. That is how he remembers her, which is not quite the same as how she was.
+Her voice was soft, and it was sweet. He heard it rarely, because she spoke very little, at least in 2017, when they first talked. Over the years that changed, a good deal. The voice stayed. He has tried comparing it to a nightingale’s and discarded the thought as unrealistic. Soft and sweet is enough. It never needed anything added.
+She was well mannered and sensitive, respectful and kind. She was a good listener, the kind of person who looks at you while you are speaking and does not reach for her own sentence. If he had to choose one word for her, he would choose soft. She was also bold, and she was strong, and he has never once found that the two contradicted each other.
+She had a temper. A small one, he will admit, and he is still discovering more of it every day. But when she was angry the face she made was not frightening in the least. It was, to put it plainly, adorable: the exact face of a small, round creature from a trading card, swelling with indignation, cheeks full, entirely harmless. Anyone who grew up watching what he watched can guess which one.
+In all these years, he has never heard of her crying and has never seen it. She has been sad, as everyone is. But today she calls herself a sher, a lion, and he is not going to be the one who argues.
+It is a pleasure to write her down. It is also hard, because he learned most of this while she was out of reach, standing in the same school, across the same ground, in the same weather as he was. Some people can only be seen whole from far away. He does not know what that says about the people, or about the distance.
+## 22 February
+The year turned, and the date came round.
+22 February 2020. For two years, it had been the one date in the calendar he had not let slip: the last exam, the gate, a chocolate handed over without ceremony. He had wished her in 2018. In 2019, he had given her a chocolate.
+In 2020, he did not wish her at all.
+That year was such a mess that he did not even think to. The day arrived, as every day does, and moved through its hours, and he let it. He did not notice what he had let go until much later, and by then there was no way of going back to the morning and picking it up.
+The radio stayed off. The date went out on a station nobody was listening to.
+</script><script type="text/plain" id="ch4">
+## Out of the Blue
+The phrase is an old one, and it describes weather. Something arrives out of the blue when it comes from a sky with nothing in it, no cloud to warn you and no thunder first.
+The boy had once belonged to that colour. He had not expected anything to come from it.
+## The Pause
+In February 2020, Class 9 ended, and the school did what it always did. It shut for a month, and March began as it had the year before: a long, empty stretch of days with nothing in them but the wait for April.
+Then the world stopped.
+The lockdown was announced in March, and within days everything that moved had stopped moving. The roads, the shops, the schools, the gates. Everything that happened to be standing somewhere kept standing there, like a room where someone has pressed a button and every clock has stopped.
+The world was suffering. There was fear in every house, the fear of being touched by a thing nobody could see. It was a terrible year for almost everyone, and he knows it. But he has asked himself, more than once, a question that does not have a respectable answer: can a pandemic be a blessing in disguise?
+He does not know. He honestly does not.
+What he does know is that unpredictability was always her trait, and he was simply the person who got caught in it.
+## Class 10
+In April, the classes did not reopen.
+It was his last year of school, Class 10, and it began as a shutdown in which nothing began. In the first weeks of the session he found himself making new friends and reconnecting with many old ones, all of them arriving on a screen. It was a busy, scattered kind of company.
+And in all of it, there was no thought of going back to her.
+He is not proud of this, and he will not dress it up. It was not a decision. It was the plain fact of that spring: she was in a drawer he had not opened in months, and a world that had stopped had given him no reason to open it. A silence that long had set hard. He had made his peace with the idea that it would stay that way.
+## A New Account
+The school moved online, as every school did.
+Each student needed an account, and the boy made a new one, a Google account for academic purposes only. Everyone knows what a Google account is for: classes, assignments, attendance, the dull machinery of a school year. He would find out it had one more use.
+For now it served its dull purpose. The school organised everything into Hangout groups, one for each subject, so that every discussion had its own small room. He was added to them, one after another, and the rooms filled with names.
+The teacher who taught history was the same one whose notes he had borrowed in 2018, the one who had made the subject sound worth knowing. She was teaching both sections now. The online classes had merged the two sections onto one screen, and the Hangout group was shared the same way.
+Three flights of stairs had been taken out of the building altogether. Nobody had noticed.
+He joined the group like everyone else. He had no reason to read the names in it.
+## The Night
+He cannot give the date. He has tried: it was somewhere between the eighteenth of July and the tenth of August, a night that did not look like anything. There was no sign on it. Nobody had told the sky.
+He was scrolling through one of the Hangout groups, half reading, the way you read a thread you have no stake in, when a name stopped him.
+*I saw her name.*
+He saw her name, and he stopped.
+There was a small picture beside it, and he remembers it, as far as memory can be trusted after so long. She was on a terrace, in a black dress, standing the way people stand when someone else is holding the camera. He will not swear to the dress. He will swear to the name. It had been in the group all along, among the others, in the same room, and he had not once thought to look.
+Her. After all of it.
+## The Second Chance
+For a moment, nothing in him moved. Then he found that he had put something down.
+He could not have named it. Pride, or shame, or whatever it was that had kept him on his side of the dust for most of a year. It was gone from his hands before he knew he was holding it. He was not weighing anything. He was not planning what to say, or deciding who ought to speak first. What was on the screen was something he could not have explained to anyone: his long-lost friend, in front of him, close enough to touch.
+He had been sure it was over. After a year of nothing, he had never expected to meet her again, in any way, anywhere. Two years of something that had taken so long to grow had gone out as quietly as it came, and neither of them, as far as he could tell, had made a fuss about what was missing. They had both, outwardly, gone on.
+And then a pandemic had held the world still.
+He does not claim a pandemic is a gift. He is only saying what it did for him: it opened a door, and she was standing behind it. A second chance, in the plainest sense, and a rare one.
+That was what the Google account had been for.
+## Hello
+He sent her a friend request, with a hand that was not quite steady.
+She accepted. And then, before he could think of what to say, she wrote first.
+He does not remember what it said. A hi, perhaps, or a hello. It hardly matters, because the word was never the point. What mattered was what it meant. She was real. She was there. She had come back.
+What does a person do when something that was lost is found again? The questions arrive in a pile: whether to hold it, or preserve it, or protect it. He did all three, in no particular order. He held on to the screen for most of that night.
+There was a great deal to say, and a great deal to be thankful for, and a year to get through. He could have asked her the questions he had carried: why it had ended, what had gone wrong, who had stepped back first. He did not. None of them mattered more than she did, and she was already there.
+## As It Used to Be
+What he had been afraid of was awkwardness.
+It never came. There were no silences to fill, and no moment of looking for a topic. He did not run out of things to say, not once. It felt as natural as the best of Class 8, as though the year had been a long afternoon and they had only gone out of the room.
+People talk about a bridge being rebuilt, but it was not like that. Nothing was rebuilt. It had been standing in the dark all along, and somebody had switched on a light.
+From that night on, he had his friend back.
+The old scenes returned without being forced. There was no ceremony and no speech, and nobody apologised or explained. They were simply two people who had known each other for a long time, talking again, as if it were the most ordinary thing in the world.
+It was not ordinary. He knew it even then.
+## The Class Within the Class
+It was an odd kind of year.
+It did not produce many moments of the kind that get kept. There were no incidents, and no scenes he could point to and say, that one. The biggest thing in the whole of it had already happened, on a night in July or August, and everything after was the afterglow of that one event.
+But there were the classes.
+They sat in the same online lesson now, two sections folded into a single screen. Whatever the teacher was teaching, whether a date, a treaty or an essay question, a second conversation ran underneath it. It was private, and it had nothing to do with history. Some of it was serious, and some of it was silly. They shared ideas and half-ideas and jokes that only worked inside the room they were building.
+It was, in its way, the old bench again: a teacher at the front who thought she had the whole class’s attention, and two people near the back having a different class entirely. Only now there was no need to turn around.
+## What Happens Next
+There was one thought that did not go away.
+It came back more often as the year went on, like a small tide. He called it an insecurity, for want of a better word. It was the question of what would happen next. He asked her about it over and over, in different forms: where will we be after this? What happens when the year ends? She would listen, and he would ask again.
+He had made up his mind about school. He was going to leave it after Class 10. The decision was not a question any more, and had not been for some time. And what came with it was a fear he could not argue himself out of. They would be separated again. Whatever they had found in the middle of a closed world would be lost the moment the world reopened and the school was no longer a place both of them stood in.
+Will we be lost in the sky again?
+He did not say it that way. But he thought it.
+## The Verdict
+She did what she always did. She reassured him.
+She told him they would stay the same, and she said it as she said most things, plainly, without making it a performance. And she told him, more than once, that he should continue at school. That was her real argument: stay. Finish it. Stay till the end.
+He listened. And he did not change his mind, because there was nothing left to change. The verdict had been written before he knew she would argue against it, and by the time she did, it was a closed case.
+He has thought about that since. Not because he regrets the decision, but because of what it meant that she asked. She had given him her time and her opinion on something that was entirely his to decide. She was not trying to hold him. She was only telling him what she hoped.
+He wrote it down in his head, and it stayed.
+## Alternate Days
+In January 2021, the school opened its doors again, half-way.
+The classes ran on alternate days, and attendance was not compulsory. It was a strange, permitted half-return, and nobody quite knew what to call it. The boy had a name for it of his own. It was a chance: a few mornings in which to meet her before he left, a last glimpse of her before the whole structure was taken down and everything went back to where it belonged.
+He does not remember many of those days. He remembers a few.
+## The Corridor
+One was a meeting in a corridor.
+He was there with her and Aisha, standing in the same corridors where the two of them used to meet in Class 8, and where, a year later, they had passed each other every day without stopping. The floor was the same. The light on it was the same. He had walked past her on that stretch without a word, and now he was standing in the middle of it, talking.
+Aisha was there, as she had been the first time. She stood beside the two of them, easy on both sides. It had been that way since the beginning, and no one had ever asked her to.
+## The Ride Home
+There was another day, and he calls it his stupidity.
+She asked him whether they could go home together.
+He said no.
+What he was thinking at that moment may hold the answer, but he is not going to offer it here. He does not think it would be a good answer. He refused her, and that is the whole of the fact.
+He regrets it for a few reasons. It would have been a good memory to take with him. The days were running out, and it was the kind of small, unplanned, ordinary thing that outlasts a great many larger ones. And it left him with a feeling he has not entirely shaken: that he had run away. She had offered something simple, and he had walked off alone.
+That day, he could have gone with her.
+## Undelivered
+Perhaps what followed was the price for it.
+He has wondered. He does not believe in that kind of bookkeeping, but he has wondered all the same.
+On Hangouts, he wrote to her as he always did. And somehow, none of it arrived. He did not know why. He wrote, and waited, and heard nothing, and wrote again, and the silence on her end was exactly the silence of the year before, which he had promised himself he would never be inside again.
+He grew frustrated. One day, he messaged Aisha and told her the situation. Aisha, he assumes, passed it on.
+The answer came back through her: she had never received a text from him.
+He did not know what to make of it. When the two of them met at school, they talked it over, and what they concluded was the same thing that had saved them once before. In Class 7, a block had been undone by a new account and an apology. This time there was no block, only a wall he could not see. But the fix was the same. He made a new account and sent her a new request.
+It was a fix he knew by heart.
+## A Hundred and Nine
+Around the same time, on one ordinary day, a hundred and nine messages arrived in her Hangout, all at once.
+They were his. Everything he had written to her, and everything she had not received, came through together in a single flood, as if a drawer that had been stuck for weeks had finally given way.
+A hundred and nine messages. He has never been able to decide whether it is funny or the saddest number he knows.
+The fear that always came to his mind, the one that said she would slip away again, left. Once more, it simply left.
+## Pre-Boards
+In February, the pre-board exams came.
+They were the nearest thing the year had to a deadline, and for most people they meant revision and nerves. For him they meant something else as well. During the exams, he sometimes met her. It was never planned, and it was never long, but the exam halls and corridors gave them a few more mornings to cross each other’s path, and he took every one.
+## Four Things
+The night before her birthday, at the end of the exams, he was talking to her.
+There were four things they spoke about that night, and he can still count them.
+The first was the one he always came back to. What happens next? He would leave school, and then what? She asked him, once more, to stay at least till Class 12.
+The second was the Hangout. It was temporary, he said. When school ended, it would disappear, and what would happen to them then? She told him she was on Snapchat, which was very new to him, a place he had not been. You can always find me, she said.
+The third was a request. She asked him not to bring her any gift the next day. He already had something ready that night, and he still does. It belongs to her, and he will give it to her someday, on a day he does not yet know.
+The fourth was a small instruction. He asked her to check her email at twelve o’clock, at midnight.
+He could not sleep that night. The old anxiety had come back.
+## Twelve
+The email was a birthday card.
+He had made it a few days earlier and scheduled it to arrive at exactly twelve, the way you can when you have thought ahead and want to be early. She did what he had asked. She checked her mail at midnight, and she was happy.
+She was very happy. He does not have the card any more. He has the same email address, but the mail itself is gone, and he wishes it were not. If it is still in her inbox, if she has kept it, it may be the only copy that exists. He has thought about asking.
+The card mattered less than the minute it arrived in. It had been a year since a birthday of hers had meant anything to him. In 2020, he had not even wished her. This one had a chance to be what the others had been, and it was, and for a few minutes, at the stroke of a new day, he had given back something he had let slip.
+Her email address was cute, and it was funny. He still remembers it by heart. He will not write it here. It is hers.
+## 22 February
+The next morning, he met her.
+He did not know it was the last time. He was looking at her for the last time before he moved away from the shared world the two of them had spent years building, and it looked like any other morning.
+He does not remember what she said. He has tried, and he cannot. What he remembers is only that it happened, and that it was her birthday, and that she was there.
+That was 22 February 2021.
+## Without a Goodbye
+There was no farewell. It was only later that the question reached him.
+When would he see her again?
+The school was over for him. The Hangout would not last. The board exams were the one chance he had left in mind, and he did not yet know how that would end. He did not know where she would be, or when. He had her name, a date, 22 February, and one promise, that he could always find her. He did not yet know how.
+## The Last Option
+There was still one chance left. The board exams.
+If he could not see her any other way, he would see her there, in a hall full of other people, for a few hours on a morning. But in April, the board exams were cancelled. The pandemic that had opened a door the summer before had now closed the last window, and he had not seen it coming.
+So the two of them ended up apart in real life. In the virtual one, they went on, and it never stopped growing.
+Soon she stopped using Hangouts. The room that had held them was emptying.
+## The Door
+He remembered what she had said on the night before her birthday. So he went looking.
+There is a method for finding a person on a platform you do not know, and it is trial and error. He tried one name, and then another. And because her name was rare, it was easier than he had feared. One day he found her account.
+You can always find me. She had said it, and he had taken her at her word.
+One door had been closing all along. He had been so busy watching it that he had not seen the next one open.
+But there was a quieter question under all of it, and the open door did not answer it. A screen can keep two people talking for years. It cannot put them in the same street.
+Would he ever see her again?
+He did not know. He had no reason to think yes, and no reason to think no. He only had a date, and a feeling he could not have defended to anyone: that dates have a way of coming back around.
+</script><script type="text/plain" id="ch5">
+## Orbit
+An orbit is a strange thing to look at closely. A moon does not circle the earth the way a child runs round a table. It is falling toward it, always, the whole time. It only keeps missing, because it is moving sideways fast enough that the ground curves away beneath it. To orbit is to fall without landing.
+For two years, that was the whole physics of the friendship. Nobody touched. Nobody left. Each stayed on its own side of something, and the pull did the rest.
+He had once believed the sky was something that stayed. It does, but by moving.
+## The Other Plan
+The board exams were cancelled in April, and the boy did not wait to find out what the world would do next. He had a plan, and it had been his for longer than the girl had been back in his life: a long-held ambition, and the entrance test that guarded it. The moment the exams were off, he turned to the preparation and began.
+He left his school and enrolled in what is called a dummy school, a term that sounds like an insult and describes an arrangement: a name on a register, so that his days could belong to something else. Everything he did was online. His lessons arrived on a screen, in a room he rarely left.
+She did the opposite. She kept the same school, the same gate and the same mornings, and went on with her own plans. While he was learning to live inside a room, she was still going out into the world and coming back with it.
+He lost the place they had shared, the way you can lose a country without moving. He kept her. That was the whole of the trade.
+## Opposite Clocks
+Their days ran on different sides of the clock, most of all in her board year.
+He woke early. She studied at night and did not sleep until the small hours, which meant that the time he got up was roughly the time she was going down. Between them there was a window of a few minutes in which both were awake, and he used it. He would text her as his day began and hers ended, so that for a short while each of them stood at the other’s edge of the day.
+It was an odd way to be close. When he said good morning, it was her good night. When she was tired, he was fresh. One of them was always arriving and the other always leaving, and the message was the thing that passed between them.
+## What She Brought
+Most of what they said, he cannot tell you.
+*I do not remember what we talked about. I have tried.*
+Perhaps she remembers. Between the two of them there has always been one memory, in pieces.
+The days of those two years do not break into scenes. There was no flood of messages, no midnight email, no photograph on a terrace. There were only the days, one after another, and the conversation that ran through them like a river through a country he could not see.
+It was mostly hers. That is the part he is sure of. The girl whose answer at roll call the teacher had once given up on was now the one who filled the days. His days had nothing in them but the preparation. Hers had everything, and she carried it to him a little at a time. A teacher who had said something. A friend who had done something. The small, ordinary news of a day.
+He listened. He asked how she was. He had once gone months without asking, and he knew what that cost. He laughed in the right places, and at the end of every day he knew a little more of a life he was not in. It was borrowed, and it was enough.
+## The Beads
+There is a toy, a tiny hard bead no bigger than a pea, that does nothing at all until you drop it into water. Then it begins to swell. By morning it is a soft, glassy sphere several times its size, and a bowl that held ten pinches of colour is suddenly full of marbles.
+Children are unembarrassed about these things. They sit and watch the bead grow with complete seriousness, as if something very important were about to be decided.
+She loved those magic water beads, and she watched them the same way. That was her: not that she was small, but that she could be delighted by something most people had stopped noticing. She took a small pleasure and gave it her full attention.
+Her taste ran the same way. One person loves roses, another sunflowers. She loves lilies, more than roses, and has never cared for sunflowers. White ones, of course. She told him so herself, plainly, the way she says things she means. It was a small fact. He kept it.
+## The Scapegoat
+She had a gift for mischief. It was never anything serious. It was a scheme, usually hers, with his name attached to the weakest part of it, and when it went wrong, he was the one standing nearest. He was cast as the scapegoat so often that he began to see it as a role. He, who had never once written her name on the blackboard, was now the one whose name went on every list.
+She is lactose intolerant, and tea, in her case, is a gamble. One day she made herself a cup anyway, drank it, and announced, with perfect calm: if anything goes wrong, you know who will be responsible.
+He had not made it. He had not suggested it. He was nowhere near the kettle. It made no difference. The verdict had been issued in advance, and no charge had been read. He accepted it, as he accepted all of them.
+She was stubborn, there was no question about it. She knew what she wanted and did not apologise for it. But when something really mattered, she listened to him. It was not obedience. It was something rarer, a trust that ran in both directions. What he thought mattered to her, and what she thought mattered to him, about everything, from the smallest things upward.
+## Two Doors
+Snapchat was where the friendship settled.
+It was the platform she had named on the night before her birthday, the one he had never been on. For a time it was the whole of their geography. Later there was WhatsApp, which became another door, one he could use in his own way, at his own pace, in a room of his own. She had Instagram too. It was a new account, and the old one, the one that had once been a question, had never been deleted, only left alone. The new one she kept mostly deactivated, as she seemed to keep most things that wanted her attention.
+He does not remember the exact day any of it changed. A friendship that moves from one room to another does not announce it. There is only a day when you realise you are standing in a different one.
+## What She Knew
+By the second year, she knew everything.
+She knew how the preparation was going and how his family was, and the parts of both that he told nobody else. She knew about the days he could not get through and the days he could. After school ended, he had no contact with anyone from it except her. Every person he had sat in a classroom with had gone out of his life.
+He told her everything, and she never seemed bored. That is a hard thing to be for another person. It means being patient without keeping a count.
+And she believed in what he was trying to do. She believed in it more than he did. She had done it before, long before there was any evidence. When he doubted the path, she was the one who did not, and he has said many times since that whatever he reached he reached with her somewhere behind him. She never asked to be credited. That is the only reason he gives her so much of it.
+## The Room
+A room is a good place to learn how much you can lose.
+His was small. It held a desk, a screen, a wall, and the same lamp at the same hour every night. The preparation took the shape of the room, and then the room took the shape of the preparation, until he could not have told you which had come first. He did not see people. For long stretches of those two years, the only voice that reached him from outside belonged to her.
+In the evenings he told her what the room had done, which was nothing. She never once made that feel like the smaller thing to report.
+He has not often said that it was lonely. It was.
+## The First Wish
+Every New Year, a message arrived from her.
+It was never the other way round. He did not get the chance to be the first. Before he had thought about what to send, her wish was already waiting, and he spent the first minutes of every year answering her.
+It is a small thing. But it says something about the shape of the friendship: at New Year, one of them was always already there, already reaching.
+## The Early Wish
+In 2022, on the first of her birthdays that he spent on a screen, he was sleepy.
+The year before, he had thought ahead. This year he could barely stay awake. He did not want to wish her late, so he wished her early, a snap sent before the day had properly begun. She answered that they would not see each other this time. It was true, and it was sad, and neither of them tried to pretend otherwise.
+It was the first time he understood that a date can stay in the calendar long after the place it belonged to has gone.
+## The Paper
+Her birthday had always fallen among exams. In 2023, the year she took her boards, it fell close to a chemistry paper.
+He does not remember how he wished her that year. Both of them were deep in their board exams, and the day went by inside them. What he remembers is the paper. When he learned that something about the exams was bothering her, he did what he could from a room far away. He worked out a strategy with her for getting through what was left of the syllabus in the time that remained. Staying apart had never been a boundary for either of them when it came to guiding each other, or keeping each other going.
+After every paper, they talked about how it had gone. That was all. It was the old minute after the last bell, moved onto a screen. It was enough to build a week around.
+On the last day of her exams, she sent him a photograph of herself with the others. It was her last day of school, and it mattered to her. He lost it afterwards, together with the old Snapchat account it lived in. Of all the things that have gone missing in these years, the card and this photograph are the two he would give most to have back.
+## Almost
+The year she finished school, he had his own exams. She wished him all the best, as she always did, never best of luck. His health gave him trouble. He does not go into it here. What he can say is that through every bad stretch of it, she was the one he could turn to, and that her encouragement was a steady thing, not a loud one, and it was all it needed to be.
+Then the result came.
+He had missed it by a few marks. A very small number stood between him and the dream he had organised his whole life around, and it was not enough. The dream was gone, short by a handful of numbers.
+He could have taken another year. But he knew, with a certainty he did not argue with, that another year in that room would cost him more than he had. He gave up part of the dream to leave the room, and he has never been sure he chose well. He is only sure that he could not have stayed.
+## Admission Day
+He took admission in Delhi and moved there for his studies.
+On the day of his admission, he told her first. He told her because he believed, as he always had, that she was the person who appreciates things without making you pay for it. She was proud of him for getting in, and she was happy. He remembers that clearly, and that is all he remembers.
+## Wider
+That year she left home too. She moved to another city with her family for her own preparation, and the two of them found themselves in two new places at the same time.
+It was the widest the orbit had ever been. In Class 9, forty feet of dust had been the farthest they had ever been. This was two cities, and it was not the same distance at all. She was in one place and he was in another, further from home, and neither was the place the friendship had started. Still they kept in touch. The messages went on and the clocks did not match, and he went on texting her at the edge of her day.
+*I never saw her once in all of that time.*
+Not in person, and not since that one photograph, which was gone. There was no corridor to cross. He did not show his own face either, except in a snap here and there. That is how the two years ended: with the whole of her still in his life and none of her in his sight.
+But it did not break. An orbit is a stranger thing than that. It is falling, always falling, and always missing, and the whole time, the missing is what keeps it there.
+</script><script type="text/plain" id="ch6">
+## Fireflies
+A firefly is not a light. It is a flicker, a small light that comes on and goes out again, and the dark around it is the larger part of the picture. Nobody reads by one. Nobody finds their way by one. But a field of them on a summer night is the only place in the world where the dark looks populated.
+That was the shape of these years. Not a stretch of light, but a field of small ones: a photograph, a message, a joke that survived a long gap. Between them there was only dark, and the dark was long.
+I cannot tell these years in the third person. The distance it needs is the distance I no longer have. So from here, the boy goes, and it is only me.
+## Show me your face
+She used to say it as a joke, all through those years, the way she says the things she means:
+“Show your face sometimes. I’m starting to think I’m talking to a username.”
+I did not, much. A snap now and then, never a proper picture, never anything that looked like a person standing in front of a camera. I had my reasons, and none of them was good. She asked, lightly, and I said I would, and the years went by.
+I have thought about that joke more than almost anything she has ever said to me. It is the most accurate description of those years that anyone has given. The screen kept everything except the one thing a face is for.
+## The library
+In March 2024, a snap arrived from a library.
+She was sitting among books, in the quiet light of a place made for studying, and she was wearing specs. I had never known. In all the years I had known her, she had never worn them, or if she had, I had never seen it, and here they were. It was the first time I had seen her face in a year, since the photograph from the last day of her board exams, which I no longer had.
+I thought of the lunchtime in Class 8, when it was my specs on the ground and her hand that picked them up.
+She looked cute. I will not dress that up. She looked exactly like what I now call her: Pokemon. Round, indignant, harmless, a small creature with its cheeks puffed out, daring the world to say something about the specs. Book III only dropped the hint. This is the confession. I sat with the photograph a good deal longer than a photograph deserves.
+I said something about the specs, and she answered, and the conversation moved on as if nothing had happened, which, from her side, was true.
+## Eid
+On Eid that April, she sent a photograph.
+She was in a black suit, standing in a park in her city, in the evening. She told me it was her outfit of the day. She had spent the afternoon at home with friends from her library, who had come over, and she had cooked and laughed and talked. Then she had gone out, dressed up, to be photographed.
+I looked at it for a long time. She looked well. That was the whole of my reaction, and the whole of it was enormous. Of all the places on earth, she was in a park in the evening, and she looked well, and I was allowed to see it.
+## Good morning
+We had been saying good morning since the years of opposite clocks, when mine was her good night. In these years it grew into something steadier. Some mornings I sent it first, some mornings she did, and neither of us decided it. It simply became a ritual.
+It sounds like nothing. It is the least dramatic thing in this entire story. But small rituals do something large events cannot: they promise that tomorrow will contain you. She told me, every morning, in two words, that she was there.
+## 22 February
+On her birthday, in 2024 and again in 2025, I wished her in my own way. I made her a greeting card each time and shared it with her. The card from 2021 is gone from my side. These two she still has.
+One of those years, she was in our hometown that day, back for a short while to collect some documents from the school. I was not. I stayed in the room I was in, and I thought about the gate, and the ground, and the corridor, and her walking through them without me. I wished our trips home would line up. It never happened, in either year.
+The place was the same, the date was the same, and we were in different cities.
+## The late wish
+My birthday came, as it does, and with it came the weight.
+Her own day was heavy then. I will leave it at that. It is hers. What I want to say is what she did on mine: she showed up. She was holding a great deal to herself, and I never expected a wish from anyone in that state. But she came, with warmth in every line of it. She called me her forever chick. She apologised for being late.
+She did not know how much a late wish was worth. She did not know that I would have taken one a week late, a month late, in any weather, from anywhere.
+## Too serious
+I was careless with her once without meaning to, and I did not know I was doing it.
+She said something as a joke. I do not remember what. I took it seriously, which is the most common mistake I make with her, and the rest followed from it. I removed her on Snapchat.
+I thought it was the right thing. It was the opposite. A removal is not a block, and she could still write to me, and she did: one message on Snapchat and another on a second app. But I had spent that evening in something full and heavy, and I saw both only the next day. When I saw them, I understood what I had done, and I wrote at once to say I was sorry for overreacting. She told me not to take jokes so seriously.
+Some damage had been done, and it took a little time to put right. But we put it right the way we always had, without ceremony, and without needing to settle who was at fault.
+## A name
+That was the same year. One night, we were talking about how introverted we had both become, how far we had slipped into the very opposite of social. Her username had said so from the start. And she gave me a name.
+I will not write it here. It belongs to the last book, and to the person who will read it. It was a small thing she did, the way you hand over something you have been making in your head. I changed my username to match it, and I have not changed it since.
+To this day, both of our usernames say the same word. It is the one thing I have ever changed on a screen that I do not intend to change back. We have a word for what that makes us, and it has the strange comfort of being true.
+## Naraz
+In December 2024, she texted me, and I was busy.
+By the time I answered it was late. We talked normally, as we always do, and I went to bed thinking nothing of it.
+The next morning, a message from her: she was naraz with me. Upset. Offended.
+I still do not know why. I have gone over that evening more times than I would like to admit, and I cannot find the line I crossed. It was around the thirteenth of December. I have no explanation and she has never offered one, and I have decided that that is a thing I can live with.
+What I could not live with was the silence. So I wrote her a letter, my first. I told her I was sorry. I put into it everything I had, and it began with a name I will not write down, and ended with me.
+I do not know what she did with it. She forgave me, the way she does. She has never said what she forgave.
+## Nearly
+She invited me to her city more than once.
+Each time I said I would try, and each time life did what it does. In late 2024, I was close. I had a friend who was going there, and he offered me the seat beside his. I said yes, and I meant it, and I planned it, and then at the last moment I cancelled.
+I cancelled because I was not sure. I was uncertain of my own decision, of whether I should go and of what I would be walking into. That is the only reason, and it is not a good one.
+She never knew. I did not tell her that I had nearly come. She will know now, if she has got this far. It was a small thing, a cancelled ticket, and I think about it more than I think about most of the large things in my life.
+## The lag
+In 2025, things went on in much the same way.
+I would lose contact with her, sometimes for a long time. It was never decided. I would get absorbed in something, and a day would become a week. And when the silence got long enough, she would reach out herself. A message, a joke, a question about whether I was alive.
+It never faded. I do not know how many people would have let it fade by then. She did not.
+She also remembered things. Small things, details I had told her once, in passing, and forgotten. She would bring them back to me as a surprise: you said this, you did that, remember? And I would not remember, and she would. Every small detail I have ever given her is somewhere in her, kept. The goldfish, it turns out, has been taking notes.
+That is the best thing we have.
+## Arm wrestling
+In the last of these years, she told me something about her school time that I had not known.
+In Classes 11 and 12, the two years I was not there, she had been happier than I had imagined. She took part in sports, for fun, with a seriousness that made it something more. She was, it turned out, a games person, full of energy in a way I have never been. And she won at arm wrestling.
+I laughed for a long time. Then I stopped laughing, because it was also a fact I had never had. In my head she was quiet, and soft, and like me. I had written strong in Book III as an adjective. Here was the evidence, with a muscle in it. The creature I call Pokemon, it turns out, has a Fighting-type move set.
+She was more than I had assumed. I should have known that. I should have asked more.
+## New Year
+In the new year, January 2026, we wished each other.
+I wished her on Snapchat. She wished me on WhatsApp. She did not see mine, so for once, in all the years, I was the first to wish, though she never knew it until now. I count it anyway.
+I also asked her to turn her Instagram back on. She did, for a few days. It was a gift, and she knew it, and she kept it until it stopped being fun and then closed it again. I did not mind. She had given me what I asked for and had gone back to her own life, and that was the right way round.
+## The countdown
+For her birthday in February 2026, I made her a countdown.
+It was a small website. It had one thing on it, a counter ticking down to the twenty-second of February, and a few lines I had written, and a lot of care. I sent it to her. She said she liked it.
+I cannot tell you what that meant. I had made something for her, and she had liked it, and she had said so without any of the usual teasing. I felt glad all the way through, the kind of gladness that has nothing in it to doubt.
+I went back to the page often. I watched the numbers move, as you do with anything that is moving towards you.
+In the corner of the screen, the counter said three days.
+</script><script type="text/plain" id="ch7">
+## You sent me a snap
+Dear Maroo,
+You sent me a snap.
+A railway station. Hazrat Nizamuddin. A platform, a few people, the grey light of a place built for leaving. It was not a beautiful photograph, and I looked at it as if it were the only one I had ever been given.
+I have to start there. The last book stopped on the morning of the nineteenth, with a counter in the corner of a screen saying three days. I am going one day back from that, to the evening before, because that is where my life tilted, and I want you to be standing next to me when it does.
+You were in Delhi. You were in my city. I did not write back. I sat down where I was, quietly, and stayed there for a while.
+I will tell you the rest of that day properly, in its place. First I owe you something I have been putting off for six books.
+## Dear Maroo
+For six books I talked about you as someone who was not in the room. I called you the girl. I called myself the boy. I described your uniform and your house colour and the bench in front of mine. I never said your name, and I never said mine, and I told you, in the first book, that two names would come at the end and that they were not good ones.
+This is the end.
+The girl was you. The boy was me. And the two names are Maroo and Suji.
+I am sorry. They really are not good. We came to them at the end of Class 7, somewhere between a blocked account, a begging apology and a great many evenings of talking about nothing, and I have never been able to say them aloud in front of anyone without wincing. But they were ours. A nickname is only a name to everyone else. Between two people, it can become a private language, and for eight years that is what these two have been.
+I will say one more thing, because you would find out anyway and I would rather tell you. This is not the first letter I have written to you. The first was in December, when you were naraz with me and I never found out why. It began with Dear Maroo too. I was scared, and I wrote it as carefully as I have ever written anything. You forgave me, and you have never told me what you forgave.
+The second was the handwritten note I carried to you in August, the one you lost. I will come to it.
+So this is the third. It is longer. It had to be.
+The whole span, since the books never said it in one line: 2016 to 2026. A decade. I never thought I would have someone with me for this long, and I am grateful for every single year of it.
+## What I left out
+In the first book, I told you I was going to leave a part of the story out. I said it was a part that belonged to the two of us. I said it in front of everyone, in the third person, as if I were writing about strangers.
+I am going to tell you what I can.
+You remember the arguments in Class 7. You remember when you moved to the first row and I stayed in the second, and you did not want us side by side. I wrote that down as a boundary, and I wrote that something had happened and that you were avoiding me.
+I will tell you the part I can. It began with my fight with Aisha, after which I stopped talking to both of you for a while. It was a short-lived distance. The rest belongs to the two of us, and I am not going to write it, here or anywhere. What I will write is that you stayed.
+I held even this much for the end because I wanted you to read it knowing everything that came after. I wanted you to know what it meant that you stayed anyway.
+You may have forgotten some of this. You have a goldfish’s memory. So do I. I would like to think that between us, we have one whole one.
+## What I still don’t know
+There are also questions I have left unanswered, because I do not have the answers.
+I do not know what happened in 2019.
+You know the year I mean. The year of the silence, the year with the radio turned off. I wrote a whole book about it, and the truth is I wrote it as a man describing a house he cannot find the door to. I do not know what caused it. I do not know whether it was something I did, or something you did, or something that nobody did. I only know that I could have crossed that ground and spoken to you, and I did not, and that it was the worst year of my life.
+I do not know why you never followed me on Instagram that year, either, though I noticed. When the question came up, you asked me not to remember it, because you had no answers for it. I have tried to keep to that. I have mostly failed, and I have let it be.
+I will tell you this plainly. I am sorry.
+Not for something specific, because I cannot name one. I am sorry for the corridor I did not walk down. I am sorry for the stage on which I stood and could not look for you. I am sorry for your birthday, which I let go by, and which I would never forgive anybody else for letting go by. And I am sorry that in October of that year, when I started having panic attacks and the nights began to feel like dying, I did not ask how you were. I told the book about it, briefly, because I did not want this to be a story about me. But I should tell you here, to your face: I thought a great deal about telling you, and I thought it was unfair to put it on you, and I was probably right. I was also wrong, because I never even asked about you.
+Do you know what happened? I am not asking you to explain it. I just want you to know that I still don’t, and that I have stopped needing to.
+## 18 February
+Back to the evening of the snap.
+I had a lab that day. I stayed as long as I could bear to, and then I left, with nothing in my head but you. I could not be a person bent over an experiment while you were somewhere in this city. I am not proud of the lab. I am not sorry either.
+The plan was simple, which is the most dangerous kind. You would come to my side of the city that evening. That was all. I waited, in the way of someone trying very hard to look like he is not waiting. I want you to know what that kind of waiting is, in case you have never been on this side of it. It is not impatience. It is the opposite. It is every part of you trying to stay perfectly still so that nothing disturbs the thing you are hoping for.
+Then your plan was cancelled. You were tired, and you had a cold.
+I said nothing. You may have wondered why, so I will tell you. There was still no certainty I would get to meet you at all. And none of it was your fault. You were unwell, and nobody owes anybody a reunion. You do not get to be hurt by a cold.
+But hope does not read the rules. It had settled on my chest by then, and it did not leave when the evening ended. It sat there, patient and a little embarrassed.
+You had told me not to hope too high, and you meant it. But you had also mentioned, in passing, what you were doing the next day, and I took it the way you take a door left a little open. I did not say a word. I only wished, quietly, that it would happen.
+## A few streets of Delhi
+The next day, it turned out you would be passing through a few streets of Delhi.
+I was so quiet that day, Maroo. You would have laughed. I kept thinking one sentence: I might actually meet my favourite person after five years.
+I did not plan what to say. I did not rehearse the first line. I have been rehearsing for years, in different directions, in different rooms, and I knew they would all be useless the moment I saw you. So I just went.
+On the way there was a shop with a signboard I noticed for the very first time in my life, as if the street had been rearranged for the occasion. And then the spot where we met, which I still remember as a funny memory, because of where it was, of all the places in the world to meet after five years. It was so ordinary that it became perfect.
+You were in the market, buying something with your cousin.
+You were looking at your phone, looking for a text, I think. I saw you from behind and knew you at once. I texted you. You turned around, and there we were, face to face, after five years.
+We greeted each other, and we talked. Then you told me that next time you did not want to see me in this condition, because I was not well. Even then you were looking after me.
+I had been bracing for awkwardness the way you brace for a bus you are sure is coming. It never came. Nothing came. We were just us.
+Were we really meeting after five years? What was there that we did not already know about each other? We had known every little detail. We had known the small things, the daily things, the things nobody asks about because they only matter to the people inside them. Five years of small lights had kept the whole map alive.
+The last time we had met was 22 February 2021, on your birthday. It was the last morning before I left the world we had built, and neither of us knew. Now it was 19 February, three days before your birthday, five years later, and I was standing in front of you.
+In Class 7, one bench stood between us. For five years, a distance did. On those streets, the whole thing was gone in the time it takes to say your name.
+I have thought about why. I think it is because neither of us had ever been pretending. You cannot be awkward with someone you have never lied to.
+## Everything was the same
+I waited, in the days after, for the second shoe to drop. I watched for any sign that the ease on those streets had been a trick of the moment.
+It wasn’t.
+Life went on as normal. Whatever we used to enjoy, we enjoyed. The jokes that had waited five years were awake in a minute. Maroo and Suji still fitted exactly, like clothes I had half expected to have outgrown.
+I think this is what I understood only in those weeks. Some friendships are not kept alive by contact. They are kept alive by being true. If it is true, it waits. It does not mind the gaps. It sits in the dark like a pilot light, and the second you walk back in, it catches.
+You were the thing I circled in the years when I had no other fixed point. I knew it was an orbit when I was inside it. I did not know what the centre was until I could see it.
+## Three days later
+On the twenty-second, the counter reached zero.
+I had spent weeks on that page, if I am honest. It was a small thing, one number ticking down to your birthday and a few lines I had written, and I had been afraid it was too small. You said you liked it, and I was glad again, all the way through.
+I sent it to you before your birthday, and on the day itself I wished you twice, once through the page and once in a text.
+I thought, afterwards, about the other 22nds of February. In 2018, I wished you for the first time. In 2019, I came down three flights after my last exam and gave you a chocolate. In 2020, I let the day go by, and I will never forgive myself for that. In 2021, a card arrived in your inbox at midnight, and I walked out of the world we had built the next morning without knowing it. In 2022, I was so sleepy that I wished you early, and we both knew we would not see each other. In 2023, your day fell beside a chemistry paper and disappeared inside it. In 2024 and 2025, I made you a card each time, and you kept it. And here it was again, five years on, with you three days closer than I had ever dared to hope, and a counter hitting zero.
+I am not a superstitious person, but I have started to believe that dates have a way of coming back around.
+## The story at midnight
+I have to tell you about my birthday, because it has stayed with me longer than the cake did.
+On one of my birthdays, at my very first wish, you posted an Instagram story. You reactivated your account to do it. The story said: happy birthday, antisocial counterpart. That was the name you gave me in the last book, the one I said I would save for here. Antisocial. It is the word both our usernames still carry, and counterparts is what we call each other.
+I read it three times. I did not trust my face with it.
+You told me yourself that it was the first time you had done this. Not the first time for me, the first time ever, for anyone. And it was me. You were sleepy, you were already half gone, and you wished me at exactly twelve anyway, and made the story, and posted it before you slept.
+My friends saw it and asked who she was, because of the username we share. I told them: she is the G.O.A.T. When they ask what you are to me, I give them two facts and never need a third. One: it has been ten years since Class 6D, and I celebrate it. Two: over these years you have raised me, so completely and so quietly that one random night you turned into my maalkin.
+Your Instagram nickname became the thing I call you. And what does that make me? Your chick, and as you have always said, your forever chick. Which means, by plain logic, that your chick has the best maalkin in the world.
+For the record, since this is a record: you are my maalkin, my Maroo, my diva. I am your chick, your Suji, and, somehow, your princess.
+You laughed at all of it. I wasn’t joking.
+Every achievement of mine has your name somewhere in the margin. Whatever I achieve, I share with you. It was never mine alone.
+## The night I broke my word
+Now the one I can name exactly.
+You know there was a habit. I had developed it slowly, the way people develop most bad things, until one day it was just something I did. And at some point I swore to you that I would stop. Not a casual promise. A promise sworn on something.
+You answered with six words, and I have carried them like a rule ever since:
+*light one cigg and I’m gone.*
+You said it the way you say everything that matters. Once, plainly, meaning every letter. You were not threatening me. You were telling me the truth about where the line was.
+Then, one night, I broke it.
+A friend in the hostel challenged me, and I smoked. I need to say it plainly, because plainness is the only respect I have left for this. Almost at once I felt it arrive: disturbed, ashamed, hollow, like I had stepped through a door I had sworn I would never go through. A specific, physical feeling of having breached your trust and my own word in one small act. My body made its own protest, and I was physically very unwell. That was the smaller part of it.
+And I told you. I did not hide it. I told you that same night, because I could not carry it.
+You acted from care.
+I want to stop here, because I do not want you to think I have forgotten it. That night, you did not shut me out. You did not say I told you so. You acted out of care, at a time when you had every right to do the opposite. I keep it in a separate place in my head, because what came next is so hard to put beside it.
+The morning came, and we talked about it more. You listened to all of it, and you were disappointed.
+And then you went silent, suddenly, about everything.
+I thought: she is angry. Which was fair. But I could not have measured how deep it went. I texted. Nothing. You did not look at the messages. You did not reply. And a thought arrived like a cold floor under bare feet: am I losing her? Is this the price? Is this what one cigarette costs?
+A week. Maybe ten days. The silence did not change shape.
+Then the ice broke. I texted you first. You listened to more of it, and you told me how disappointing it was, and things came back, the way they do between people who were never really apart.
+I swear to you, I have not touched one since. I am grateful, now, that I quit for good. I have been offered. There are people who still push it toward me, casually, kindly, like a favour. I say no. I know I cannot afford it, and I do not mean the money.
+Here is what I understood afterwards. Your silence was not punishment. It was the measure of how seriously you took what we had. A person who does not care does not vanish; she sends one polite sentence and carries on. You vanished because the promise mattered, and because I mattered, and you could not pretend, even for ten days, that it didn’t. The size of the silence was the size of the care.
+I am sorry. For the broken promise. For that night. For the ten days I made you carry. For making you the one who had to stand at the line, and for walking across it anyway.
+That was not the first time I have apologised to you. The first time I had a brand-new Facebook account and no dignity left. I have had a lot of practice since. This is the one I meant the most.
+## A joke I took seriously
+There is one more, and it is smaller, and it is mine.
+I told it in the last book, so I will be brief. You said something as a joke. I took it seriously, which is the most common mistake I make with you, and I removed you on Snapchat. I was wrong. You told me not to take jokes so seriously.
+I am trying. I am, honestly, getting worse at it, because you are the one person whose jokes I cannot afford to misread. But I am sorry again, in writing, for the time I did.
+## 17 August
+You were returning from a family trip to Himachal that day.
+I was in the placement cell, in the middle of an exam for one company, when the news arrived from another. They had selected me. Three package slabs, and the highest one was mine.
+I wasn’t happy. Not at first. I went blank, as if someone had pulled the plug on the room. Everyone near me started congratulating me, and I was not in my senses. I was still half inside an exam I hadn’t finished.
+I finished it. I walked out, and the phone filled up with calls and texts. And I scrolled past every one of them, looking for a single name.
+I texted you. If I am honest, I wanted to call. But I knew you. I knew you would simply be proud of me, quietly and completely, without making it about yourself. You are one of the very few people whose pride has never come with a price tag.
+You were very happy for me. You congratulated me, and you wished me well.
+That night, I sat alone on the lawn, talking to you, thinking about how it had all turned out. There was one real person I could have that conversation with, and I was having it. It was silent around me. It was comfortable.
+I have been trying, ever since, to explain why that night mattered more than the placement itself. I think it is because I realised what it means to have one person you tell first. Not the loudest person, not the most useful. Just the one you want to tell, the way a compass wants north. The achievement was the news. You were the direction.
+## The night before the train
+Before I came to meet you, I wrote you a second letter.
+I wrote it by hand, the night before my train, with the next morning already fixed. It began the way the first one had: Dear Maroo. I put it in with the gift, because some things are easier to hand over than to say.
+## The short meeting
+After the placement, the next thing I wanted was to meet you.
+This was close to impossible. In all the years we spent in the same hometown, we never managed it. And yet you tried your best. I want that to stand alone, because it is the most important sentence in this part.
+It was quick. It was short. We met at your home, and both of us were so anxious that it became its own kind of comedy. I had to come, even knowing that a meeting that brief costs me more than it gives, because it leaves me wanting a little more time to sit and talk peacefully. But it was about you, so I came.
+You took a real risk, meeting me at your home. And the Blinkit delivery guy will be remembered always. I had a gift for you, a small share of what you deserve, and a gift has to be handed over, and the only possible way I could find was to take responsibility for a Blinkit delivery myself. Look at what I turned into. A delivery guy. It was the craziest thing I have done to meet you, and it was the only option I had. I would do it again, with a better bag.
+The lipgloss. It was the only thing I thought to give you, and I chose it because I believed it would suit you best. I believe you liked it. Please keep it safe. I know it is only a lipgloss. Please, please keep it safe.
+The second letter, the handwritten one, which you lost. I have forgiven it, mostly, though I worked hard on it, and I believe it worked. It did what it was written to do, which is not always the same as being kept.
+And more than the lipgloss, more than the letter, I have already signed a will. Everything I have or will ever have is in your name. Your G-Wagon. The highway plot. Eighty percent of everything I hold. All yours, and for sure. And a bag of gifts, always, in your name.
+The sunglasses you gave me were more than a gift. I had never imagined receiving something like that. They are part of every outing now, and each time I put them on I think of the giver. The gift is mine, but I was never entitled to it. It was bestowed on me, by you, and I will remember that always.
+A claw clip from you is still on my wishlist. Consider that a hint, and a request, and a long-term plan. And whenever the day comes that I bring you flowers, they will be lilies. Not roses, not sunflowers. You told me yourself.
+I still hope we get to meet again, and next time I hope it is slower. No Blinkit bag, no hurry, no counting the minutes. Just enough time to sit and talk, the way we always could.
+## What you did for me
+I have saved the thank-you for near the end, because it is the hardest to write, and because I did not want to say it before you had seen everything it is built from.
+I am always short of words when I try to thank you. So I will not try to be eloquent. I will try to be exact.
+Whatever I am, and whatever I can still become, has your contribution in it. You played a part in my life that very few people ever get to play, without once asking for credit.
+You trusted me, before anyone else had a reason to. In Class 8, you told me again and again that I would stand on a stage and say my friend, and you said it as if you had already seen it. You have been right about me since before I was.
+You were the one who listened. You were the one who understood me, sometimes before I had finished understanding myself. You were the one who calmed me down a hundred small times in ways you probably do not remember.
+And then there is the line I have thought about more than any other.
+Even when you were staying away, you took care of me.
+Those years, the ones in the room with a desk and a lamp: you looked after me from a distance, without once making me feel watched. An orbit, not a leash. I never found a good word for it, and I have decided it is the highest kind of friendship there is. You were at the other edge of my day, holding a door. You said good morning before I knew I needed it. You wished me first, nearly every New Year, before I had thought of you. In the later years, when the silence got long, and I am the one who always goes quiet, you were the one who reached out. Not once, not twice. Again and again.
+I also want to thank someone else. Aisha was the bridge. She stood between a boy and a quiet girl, comfortable on both sides, and I crossed without noticing I was walking. I gave her the credit in writing in the first book and I give it again here, because a debt this old deserves a second signature.
+You are a gem, Maroofa. I do not say it casually. I wish nobody else ever finds one like the one I have.
+## The gift
+The night before your birthday, five years ago, you told me not to bring you anything.
+I already had something with me. I still do.
+Not the lipgloss. That one I got to give.
+I am not going to say what this one is. It is not mine. It was always yours, from the moment I got it, and it has been waiting for the right day to be handed over. I have no idea when that day is. But it is in a safe place, and I will bring it the moment you let me, and you will not be allowed to tell me not to.
+## What I am afraid of
+I will tell you the thing I tell nobody.
+I think too much. Sometimes the thought arrives uninvited, in an ordinary voice: what if I lose her? What if things change between us? And the second it arrives, I push it away. I cannot give those thoughts air. They make me feel the way I felt in those ten days, with the floor gone and my feet still searching for it.
+All I want is for things to stay the same. Real. Honest. The trust, the affection, the care, exactly where they are. I am not asking for a new chapter. I am asking for this one to keep going.
+## Afterglow
+I chose this word, and I would like to tell you why.
+An afterglow is the light that stays in the sky after the sun has gone. It does not come from the sun. It comes from everything the sun touched before it left, still holding the colour. It is the proof that something bright was here. And it is not sad. It is the sky refusing to forget.
+In Class 6D, all I knew about you was a colour. You were red, and I was blue. It took me ten years to learn that red had only ever been your house. Your colour is white. And I have since learned what the two of us make together. Red and blue make purple, the colour of a Dairy Milk Silk wrapper, the chocolate I bought you once and never got to give.
+I hope this stays the same. I hope we never arrive at a place called no contact, and I hope I never lose you. I value you. I cherish you. I enjoy you. I am proud of you, and, with some surprise, I am proud of myself, for having had the sense to hold on to you.
+Forever grateful. Forever.
+Wherever you are, I will be there for you whenever you need me. To listen. To help. To do whatever feels right in that moment. That is not a promise made in a mood. It is a standing arrangement, like the will, only with fewer lawyers.
+I wish you the best of everything. A life ahead full of success, happiness, and everything a diva can have. My diva should always be happy, and the diva will always be part of my prayers.
+Yours, Suji
+## M.A.R.O.O.F.A.
+Take the first letter of each of these seven titles, in order. They spell your name.
+Mutual. Aurora. Radio Silence. Out of the Blue. Orbit. Fireflies. Afterglow.
+</script>
+
+<script>
+var dustEl=document.getElementById('dust');
+for(var i=0;i<30;i++){var p=document.createElement('div');p.className='dust-particle';var sz=Math.random()*2.5+.5;
+p.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*12+10)+'s;animation-delay:'+Math.random()*12+'s';dustEl.appendChild(p)}
+
+var BOOKS=[
+{L:'M',n:'I',t:'Mutual',y:'2016\u201318',c:'#3a2010',sub:'2016 to 2018 \u00b7 The Sky Between Us',d:'For Maroo.',h:'A colour, a bench, a block, and two terrible nicknames.',
+ pre:'Every friendship begins in the wrong place. This one begins with a colour, a classroom of seventy-two, and a boy who did not look up. These are the first two years: the bench, the block, the notebook and the birthday wish. Read it slowly. It was told by someone who promised to be honest, and never promised to be quick.'},
+{L:'A',n:'II',t:'Aurora',y:'2018\u201319',c:'#1c2c3d',sub:'2018 to 2019',d:'For the year the friendship was at its brightest.',h:'Three flights of stairs, a ground to walk, and the brightest year.',
+ pre:'Nobody can order the northern lights. You can only be outside when they come. Class 8 was that for us: three flights of stairs, a ground to walk round, a chocolate or two. It was the brightest year, and I did not know it while I was inside it.'},
+{L:'R',n:'III',t:'Radio Silence',y:'2019\u201320',c:'#263820',sub:'2019 to 2020',d:'For the quiet, and for the people it was hardest on.',h:'The silence, in the same school, on the same ground.',
+ pre:'This is the hardest book to write, because I do not have the answers. A friendship went quiet on the same ground, under the same sky, and I cannot say why. I have written it as it was: without villains and without a reason.'},
+{L:'O',n:'IV',t:'Out of the Blue',y:'2020\u201321',c:'#3a2713',sub:'2020 to 2021',d:'For the night a name appeared.',h:'A second chance, a hundred and nine messages, a last morning.',
+ pre:'Sometimes the world stops and hands you a door. Mine opened in a year when everything else was shut. This is the book of the second chance, and of the hundred and nine messages that arrived all at once.'},
+{L:'O',n:'V',t:'Orbit',y:'2021\u201323',c:'#29223c',sub:'2021 to 2023',d:'For staying close from far away.',h:'Two years, opposite clocks, and a pull that did the rest.',
+ pre:'An orbit is falling without landing. For two years we lived on opposite sides of the clock, and the pull did the rest. Most of what we said I cannot remember. What I remember is that you were always there.'},
+{L:'F',n:'VI',t:'Fireflies',y:'2024\u201326',c:'#372020',sub:'2024 to early 2026',d:'For the small lights across the distance.',h:'A field of small lights across a long dark.',
+ pre:'From here the boy goes, and it is only me. These years were not a stretch of light but a field of small ones: a photograph, a message, a joke that survived a long gap. The dark between them was long. I counted every light.'},
+{L:'A',n:'VII',t:'Afterglow',y:'2026',c:'#202f35',sub:'Delhi, Patna, and everything I\u2019ve wanted to say',d:'For everything I have wanted to say.',h:'A letter. Everything the other books left out.',
+ pre:'This book is not about us. It is to you. Everything the earlier books left out, every apology I owed and every thank-you I saved for last, goes here. Maroo, this one is yours.'}
+];
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(s){return esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>')}
+function bmGet(i){try{var v=parseInt(localStorage.getItem('maroofa-bm-'+i),10);return isNaN(v)?-1:v}catch(e){return -1}}
+function bmSet(i,v){try{if(v<1)localStorage.removeItem('maroofa-bm-'+i);else localStorage.setItem('maroofa-bm-'+i,String(v))}catch(e){}}
+function setTail(el,i){var t=el.querySelector('.tail');if(t)t.remove();if(bmGet(i)>=1)el.append(mk('div','tail'))}
+
+var row=document.getElementById('booksRow');
+BOOKS.forEach(function(b,i){
+  var e=mk('div','book b'+(i+1));
+  e.innerHTML='<div class="spine"><div class="band band-top"></div><div class="spine-chapter">Book '+b.n+'</div><div class="band band-sub"></div><div class="spine-year">'+b.y+'</div><div class="spine-letter'+(i===0?' lt-m':b.L==='F'?' lt-f':'')+'">'+b.L+'</div><div class="spine-title-wrap"><div class="spine-title">'+esc(b.t)+'</div></div><div class="band band-bottom"></div></div><div class="chapter-reveal"><div class="ch-num">Book '+b.n+'</div><div class="ch-title">'+esc(b.t)+'</div><div class="ch-desc">'+esc(b.h)+'</div></div>';
+  e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Open Book '+b.n+': '+b.t);
+  e.addEventListener('click',function(){openBook(i,e)});
+  e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openBook(i,e)}});
+  row.append(e);setTail(e,i);
+  var raw=(document.getElementById('ch'+(i+1))||{}).textContent||'';
+  b.blocks=[{h:'Preface'},{p:b.pre}].concat(raw.trim()?parseCh(raw):[{h:'In the bindery'},{p:'This book is still being set into type. Come back soon.'}]);
+});
+
+var busy=false;
+function star(x,y,r){return 'M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z'}
+function wreath(cx,cy,R,n,lf){var o='',G='#d4a844',rad=Math.PI/180;
+  [1,-1].forEach(function(sd){var d='';
+    for(var i=0;i<=n;i++){var th=(88-i/n*158)*rad,ang=sd===1?th:Math.PI-th,x=cx+R*Math.cos(ang),y=cy+R*Math.sin(ang);
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      if(i<n){var dth=-158*rad/n,da=sd===1?dth:-dth,ta=Math.atan2(Math.cos(ang)*da,-Math.sin(ang)*da)/rad;
+        [-38,38].forEach(function(off){var a=(ta+off)*rad,lx=x+Math.cos(a)*lf*.85,ly=y+Math.sin(a)*lf*.85;
+          o+='<ellipse cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" rx="'+lf+'" ry="'+(lf*.38).toFixed(1)+'" transform="rotate('+(ta+off).toFixed(0)+' '+lx.toFixed(1)+' '+ly.toFixed(1)+')" fill="url(#gf)"/>'})}}
+    o+='<path d="'+d+'" fill="none" stroke="'+G+'" stroke-width="1.2"/>'});
+  return o}
+function blind(W,H){var o='';
+  [[26,2,3],[36,1,2]].forEach(function(b){var m=b[0];
+    o+='<rect x="'+m+'" y="'+m+'" width="'+(W-2*m)+'" height="'+(H-2*m)+'" rx="'+b[2]+'" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="'+b[1]+'"/><rect x="'+m+'" y="'+(m+1.5)+'" width="'+(W-2*m)+'" height="'+(H-2*m)+'" rx="'+b[2]+'" fill="none" stroke="rgba(255,236,190,.14)" stroke-width="1"/>'});
+  [[36,36],[W-36,36],[W-36,H-36],[36,H-36]].forEach(function(c){o+='<path d="'+star(c[0],c[1],7)+'" fill="url(#gf)"/>'});
+  return o}
+function frameEl(W,H,mode){
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),cx=W/2,o=blind(W,H);
+  s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('class','frm');
+  if(mode==='back')o+=wreath(cx,H*.34,W*.13,12,7)+'<path d="'+star(cx,H*.34,9)+'" fill="url(#gf)"/>';
+  else o+=wreath(cx,H*.426,W*.235,16,10)+'<path d="'+star(cx,H*.426-W*.235-8,6)+'" fill="url(#gf)"/>';
+  s.innerHTML=o;return s}
+function chunk(ws,inI){var s=ws.join(' ');if(inI)s='*'+s;var open=((s.match(/\*/g)||[]).length%2)===1;if(open)s+='*';return{s:s,end:open}}
+function parseCh(t){var out=[];t.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l.indexOf('## ')===0)out.push({h:l.slice(3)});else out.push({p:l})});return out}
+
+// split text into pages by measuring real layout
+function paginate(b,W,H,fs){
+  var wr=mk('div');wr.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;width:'+W+'px;height:'+H+'px';
+  var m=mk('div','lf pp r');m.style.fontSize=fs+'px';var pn=mk('div','pn','00');m.append(pn);wr.append(m);document.body.append(wr);
+  var pages=[],cur=[],firstP=true;
+  function fit(){return m.scrollHeight<=m.clientHeight+1}
+  function clear(){while(m.firstChild!==pn)m.removeChild(m.firstChild)}
+  function flush(){pages.push(cur);cur=[];clear()}
+  b.blocks.forEach(function(bl){
+    if(bl.h){var h=mk('h4','sec',bl.h);m.insertBefore(h,pn);
+      var t=mk('p',null,'x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x');m.insertBefore(t,pn);var ok=fit();m.removeChild(t);
+      if(!ok&&cur.length){m.removeChild(h);flush();m.insertBefore(h,pn)}
+      cur.push({h:bl.h});return}
+    var ws=bl.p.split(' '),i=0,inI=false;
+    while(i<ws.length){
+      var p=mk('p',firstP?'dc':null);m.insertBefore(p,pn);
+      var put=function(n){var r=chunk(ws.slice(i,i+n),inI);p.innerHTML=fmt(r.s);return r};
+      var rem=ws.length-i,n=rem;put(n);
+      if(!fit()){var lo=0,hi=rem-1;while(lo<hi){var mid=Math.ceil((lo+hi)/2);put(mid);if(fit())lo=mid;else hi=mid-1}n=lo}
+      if(n<1){m.removeChild(p);
+        if(cur.length){var last=cur[cur.length-1];
+          if(last.h){cur.pop();flush();cur.push(last);m.insertBefore(mk('h4','sec',last.h),pn)}else flush();
+          continue}
+        n=1;m.insertBefore(p,pn)}
+      var r2=put(n);cur.push({p:r2.s});firstP=false;i+=n;inI=r2.end;
+      if(i<ws.length)flush()}
+  });
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(wr);return pages}
+
+function pageEl(b,k,side,fs){
+  var e=mk('div','lf pp '+side);e.style.fontSize=fs+'px';
+  if(k>=2+b.pages.length)return e;
+  if(k===0){ // title page
+    e.append(mk('div','pl','Book '+b.n+' of VII'),mk('h3',null,b.t),mk('div','orn','\u2726'),mk('div','au',b.sub),mk('div','by','Suji'),mk('div','au','for Maroofa'));
+    e.querySelector('.by').style.marginTop='auto';e.lastChild.style.marginBottom='6%'}
+  else if(k===1){var d=mk('p',null,b.d);d.style.cssText='text-align:center;font-style:italic;margin-top:38%;font-size:1.2em';e.append(d,mk('div','orn','\u2766'))}
+  else{var first=true;
+    b.pages[k-2].forEach(function(it){
+      if(it.h)e.append(mk('h4','sec',it.h));
+      else{var p=mk('p',(k===2&&first)?'dc':null);p.innerHTML=fmt(it.p);first=false;e.append(p)}})}
+  if(k>1)e.append(mk('div','pn',String(k-1)));
+  return e}
+
+function openBook(i,el){
+  if(busy)return;busy=true;var b=BOOKS[i],spn=el.querySelector('.spine'),UP=-30;
+  el.style.transition='none';el.style.transform='none';
+  var r=spn.getBoundingClientRect(),W=520,H=Math.round(W*1.44),fs=W/25,
+  vh=innerHeight-215,s=Math.min(1,vh/H,(innerWidth-30)/(W*1.08)),so=Math.min(1,vh/H,(innerWidth-30)/(W*2.1)),
+  dx=r.left+r.width/2-innerWidth/2,dy=r.top+r.height/2-innerHeight/2,
+  ov=mk('div','ov'),bk=mk('div','b3d'),cap=mk('div','cap');
+  b.pages=paginate(b,W,H,fs);
+  var N=Math.ceil((2+b.pages.length)/2),D=Math.round(26+N*3.2);
+  bk.style.cssText='width:'+W+'px;height:'+H+'px;margin:'+(-H/2)+'px 0 0 '+(-W/2)+'px';
+  var sp=spn.cloneNode(true),cs=getComputedStyle(spn);
+  sp.className='spine f';
+  sp.style.cssText='width:'+r.width+'px;height:'+r.height+'px;left:'+(W-r.width)/2+'px;top:'+(H-r.height)/2+'px;background:'+cs.backgroundImage+';box-shadow:none;transform:rotateY(-90deg) translateZ('+W/2+'px) scale('+(D/r.width)+','+(H/r.height)+')';
+  var pg=mk('div','f pages pv');pg.style.cssText='width:'+D+'px;height:'+H+'px;left:'+(W-D)/2+'px;top:0;transform:rotateY(90deg) translateZ('+W/2+'px)';
+  var tp=mk('div','f pages ph');tp.style.cssText='width:'+W+'px;height:'+D+'px;left:0;top:'+(H-D)/2+'px;transform:rotateX(90deg) translateZ('+H/2+'px)';
+  var bc=mk('div','f back');bc.style.cssText='width:'+W+'px;height:'+H+'px;--c:'+b.c+';transform:rotateY(180deg) translateZ('+D/2+'px)';
+  bc.append(frameEl(W,H,'back'),mk('div','end','End of Book '+b.n));
+  var fr=mk('div','lf cover');fr.style.setProperty('--c',b.c);
+  fr.append(frameEl(W,H),mk('div','lab','Book '+b.n),mk('div','big',b.L),mk('h2',null,b.t),mk('div','au','for Maroofa'));
+  bk.append(sp,pg,tp,bc);
+  var p=0,pt,lv=[],ready=false,closing=false,st=Math.min(1,(D/2-6)/(N+2));
+  function zc(j){return j===0?D/2:(j===N+1?D/2-5-(N+1)*st:D/2-3-j*st)}
+  function zo(j){return D/2-3-(N+1-j)*st}
+  function setLeaf(j,f){lv[j].style.transform='translate3d(0,0,'+(f?zo(j):zc(j)).toFixed(2)+'px) rotateY('+(f?-180:0)+'deg)'}
+  for(var j=0;j<=N;j++){var L=mk('div','leaf');L.style.cssText='width:'+W+'px;height:'+H+'px;left:0;top:0';L.dataset.i=j;
+    if(j===0){var inn=mk('div','lf lb marble l');inn.append(mk('div','ded','For Maroofa,\nwho was worth every page.'));L.append(fr,inn)}
+    else{var bkp=pageEl(b,2*j-1,'l',fs);bkp.classList.add('lb');var rp=pageEl(b,2*j-2,'r',fs);rp.append(mk('div','rib'));L.append(rp,bkp)}
+    lv.push(L);setLeaf(j,false);bk.append(L)}
+  var bl=mk('div','leaf');bl.style.cssText='width:'+W+'px;height:'+H+'px;left:0;top:0';bl.dataset.i=N+1;
+  var bout=mk('div','lf lb back');bout.style.setProperty('--c',b.c);bout.append(frameEl(W,H,'back'));
+  var ei=mk('div','lf marble r');bl.append(ei,bout);lv.push(bl);setLeaf(N+1,false);bk.append(bl);
+  var bm=bmGet(i);function ribSync(){for(var q=1;q<=N;q++)lv[q].querySelector('.rib').classList.toggle('on',bm===q)}ribSync();
+  var nav=mk('div','nav'),hint=mk('span','hint','Click the book to open it'),bp=mk('button',null,'\u2039 Previous'),bn=mk('button',null,'Next \u203A'),bcl=mk('button',null,'Close book'),bmb=mk('button',null,'Bookmark page'),
+  bp5=mk('button',null,'\u00ab 5'),bn5=mk('button',null,'5 \u00bb'),pgi=mk('span','pgi');
+  nav.append(hint,bp5,bp,pgi,bn,bn5,bmb,bcl);
+  bmb.onclick=function(e){e.stopPropagation();if(p<1||p>N)return;bm=(bm===p)?-1:p;bmSet(i,bm);ribSync();upd()};
+  bp5.onclick=function(e){e.stopPropagation();go(Math.max(p-5,1))};bn5.onclick=function(e){e.stopPropagation();go(Math.min(p+5,N+1))};
+  bp.onclick=function(e){e.stopPropagation();go(p-1)};bn.onclick=function(e){e.stopPropagation();go(p+1)};bcl.onclick=function(e){e.stopPropagation();go(N+2)};
+  function upd(){var T=2+b.pages.length,cb=p===N+2;
+    bmb.disabled=p<1||p>N;bmb.textContent=bm===p?'Bookmarked \u2713':'Bookmark page';hint.textContent=cb?'Click the book to reopen it':'Click the book to open it';
+    nav.classList.toggle('open',p>0&&!cb);nav.classList.toggle('back-view',cb);
+    bp.disabled=p===0;bn.disabled=cb;bp5.disabled=p<=1;bn5.disabled=p>=N+1;
+    pgi.textContent=(p>=2&&!cb)?'Page '+Math.max(1,Math.min(2*p-3,T-1))+' of '+(T-1):''}
+  function pose(slow){var cb=p===N+2,open=p>0&&!cb,sc=open?so:s,tx=cb?W*sc:open?W*sc/2:0;
+    if(slow){bk.style.transition='transform .9s cubic-bezier(.4,0,.2,1)';clearTimeout(pt);pt=setTimeout(function(){bk.style.transition=''},950)}
+    bk.style.transform='translate3d('+Math.round(tx)+'px,'+UP+'px,0) scale('+sc+')'}
+  function go(n){if(!ready||(closing&&n!==N+2))return;n=Math.max(0,Math.min(N+2,n));if(n===p)return;
+    var up=n>p,d=0,stg=Math.min(110,Math.round(1400/Math.abs(n-p)));
+    for(var q=p;q!==n;q+=up?1:-1){(function(jj,t){setTimeout(function(){setLeaf(jj,up)},t)})(up?q:q-1,d);d+=stg}
+    p=n;if(n===N+2)setTimeout(function(){pose(true)},d+250);else pose(true);upd()}
+  bk.addEventListener('click',function(e){e.stopPropagation();if(!ready||closing)return;
+    var Lf=e.target.closest('.leaf');if(!Lf)return;var jj=+Lf.dataset.i;if(jj===p)go(p+1);else if(jj===p-1)go(p-1)});
+  cap.append(mk('b',null,'Book '+b.n+': '+b.t),mk('span',null,'for Maroofa'));
+  var wr=mk('div','wr');wr.append(bk);
+  var sk=mk('div','sparks');for(var q=0;q<12;q++){var sq=mk('span','spark'),z=2+Math.random()*3.5;sq.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';sk.append(sq)}
+  ov.append(sk,wr);document.body.append(ov,cap,nav);
+  el.style.visibility='hidden';
+  var f=function(x,y,sc){return 'translate3d('+x+'px,'+y+'px,0) scale('+sc+')'};
+  var start=f(dx,dy,r.height/H),rest=f(0,UP,s);
+  bk.style.transform=start;wr.style.opacity='0';
+  requestAnimationFrame(function(){ov.classList.add('show');
+    var fa=wr.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out',fill:'forwards'});
+    var a=bk.animate([{transform:start},{transform:rest}],{duration:900,easing:'cubic-bezier(.22,.8,.25,1)',fill:'forwards'});
+    setTimeout(function(){cap.classList.add('show');nav.classList.add('show')},800);
+    a.onfinish=function(){bk.style.transform=rest;wr.style.opacity='';fa.cancel();a.cancel();busy=false;ready=true;if(bm>=1&&bm<=N)setTimeout(function(){go(bm)},400)};
+  });
+  function close(){if(closing||!ready)return;closing=true;
+    if(p>0&&p<N+2){var stp=N+2-p;go(N+2);setTimeout(ret,stp*Math.min(110,Math.round(1400/stp))+1100)}else ret()}
+  function ret(){busy=true;cap.classList.remove('show');nav.classList.remove('show');ov.classList.remove('show');
+    var cur=bk.style.transform;
+    wr.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in',fill:'forwards'});
+    var a=bk.animate([{transform:cur},{transform:start}],{duration:700,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+    a.onfinish=function(){ov.remove();cap.remove();nav.remove();el.style.visibility='';setTail(el,i);
+      requestAnimationFrame(function(){el.style.transition='';el.style.transform='';busy=false});
+      removeEventListener('keydown',key)}}
+  function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(p+1);else if(e.key==='ArrowLeft')go(p-1)}
+  addEventListener('keydown',key);ov.addEventListener('click',close);
+}
+</script>
+</body>
+</html>
